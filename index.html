@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTECHAIGHT — Digital Asset Protection &amp; Copyright Intelligence Showcase</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">IC</span>
+        <div>
+          <div class="brand-title">INTECHAIGHT V2</div>
+          <div class="brand-sub">Copyright Intelligence &amp; Provenance Platform</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#architecture">Architecture</a>
+        <a href="#engines">AI &amp; Forensics</a>
+        <a href="#security">Security</a>
+        <a href="#verification">Verification</a>
+        <a href="#demo">Demo Video</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill">Portfolio Showcase &bull; Full-Stack + AI/CV + Blockchain Engineering</div>
+        <h1>Protect, Verify &amp; Investigate Digital Visual Assets with Auditable Provenance</h1>
+        <p class="lead">
+          A local-first modular monolith engineered to run completely on commodity hardware
+          (Intel i5, 8 GB RAM CPU inference, zero mandatory paid APIs) uniting perceptual + deep
+          visual similarity, invisible watermarking, forensic tamper maps, Ed25519 provenance, and
+          ZKsync timestamp anchoring.
+        </p>
+        <div class="workflow-bar" role="region" aria-label="Customer lifecycle workflows">
+          <span>PROTECT</span> &rarr; <span>DISCOVER</span> &rarr; <span>VERIFY</span> &rarr;
+          <span>INVESTIGATE</span> &rarr; <span>PRESERVE EVIDENCE</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><strong>207</strong><span>FastAPI Operations (162 Paths)</span></div>
+          <div class="stat-card"><strong>103</strong><span>PostgreSQL 18 Tables (Alembic 0001&ndash;0004)</span></div>
+          <div class="stat-card"><strong>72 / 72</strong><span>Python Regression Tests Passing</span></div>
+          <div class="stat-card"><strong>$0 / mo</strong><span>Mandatory Paid Dependencies</span></div>
+        </div>
+        <p class="privacy-note">
+          Source repository is kept <strong>Private</strong> to protect proprietary implementations.
+          This public portfolio contains sanitized architecture documentation, benchmark results,
+          and a recorded local walkthrough. Live technical walkthroughs available during interviews.
+        </p>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <h2>Modular Monolith Architecture</h2>
+        <p class="section-sub">Single coherent runtime built cleanly without microservice sprawl.</p>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="stack">Stack Boundaries</button>
+          <button class="tab" data-tab="data">103-Table Schema &amp; Worker</button>
+          <button class="tab" data-tab="blockchain">ZKsync Provenance</button>
+        </div>
+        <div class="tab-panel active" id="panel-stack">
+          <div class="grid-3">
+            <article class="card">
+              <h3>Frontend (React 18 + TS)</h3>
+              <p>21 typed views using Vite, Tailwind CSS, TanStack Query, React Hook Form + Zod, protected cookie+CSRF sessions, and role-aware workflows.</p>
+            </article>
+            <article class="card">
+              <h3>Backend API (FastAPI + SQLAlchemy 2.x)</h3>
+              <p>16 isolated domain services (Auth, Organizations, Assets, Protection, Intelligence, Forensics, Rights, Discovery, Investigations, Evidence, Webhooks).</p>
+            </article>
+            <article class="card">
+              <h3>Background Worker &amp; Storage</h3>
+              <p>Lease-based single-concurrency worker using PostgreSQL <code>FOR UPDATE SKIP LOCKED</code>, idempotent job keys, retry backoff, and scheduled monitoring ticks.</p>
+            </article>
+          </div>
+        </div>
+        <div class="tab-panel" id="panel-data">
+          <div class="grid-2">
+            <article class="card">
+              <h3>Persisted Asset Identity Graph</h3>
+              <p>Tracks relationships between originals, protected variants, watermarked derivatives, similarity matches, rights claims, licenses, investigations, and evidence packages.</p>
+            </article>
+            <article class="card">
+              <h3>Reversible Alembic Migrations</h3>
+              <p>Tested live on PostgreSQL 18 across <code>0001..0004</code> upgrade, <code>0004..0001</code> downgrade, and <code>alembic check</code> zero-drift validation alongside concurrency tests (12/12 disjoint job claims).</p>
+            </article>
+          </div>
+        </div>
+        <div class="tab-panel" id="panel-blockchain">
+          <div class="grid-2">
+            <article class="card">
+              <h3>Canonical Hash &amp; Merkle Alignment</h3>
+              <p>Single-asset on-chain registration and SHA-256 Merkle batch roots share one canonical digest helper covering SHA-256, perceptual fingerprint hash, and watermark hash.</p>
+            </article>
+            <article class="card">
+              <h3>Honest ABI Capability Gating</h3>
+              <p>Backend ABI introspection (<code>/blockchain/capabilities</code>) cleanly separates compiled v1 single-asset functions from uncompiled v2 Solidity batch/transfer source methods so UI never misleads users.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="engines" class="section alt">
+      <div class="container">
+        <h2>AI, Watermarking &amp; Image Forensics</h2>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Multi-Signal Visual Similarity &amp; Calibration</h3>
+            <ul>
+              <li><strong>Signals:</strong> <code>CLIP ViT-B/32</code> (512-D projection), <code>EfficientNet-B0</code>, 8-orientation pHash/dHash/wHash, RootSIFT + <code>USAC_MAGSAC</code> homography.</li>
+              <li><strong>Evaluation:</strong> Measured on both <code>synthetic_v1</code> (8 pairs) and <code>realistic_v2</code> (15 transformed &amp; distinct image pairs) computing Precision, Recall, F1, FPR, FNR, and Mann-Whitney ROC-AUC.</li>
+              <li><strong>Epistemic Separation:</strong> Automated similarity scores are strictly separated from cryptographic, watermark, and legal ownership status.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Watermarking, AI Cloak &amp; Forensics</h3>
+            <ul>
+              <li><strong>Watermarking:</strong> <code>DWT-DCT-SVD v4</code> &amp; <code>DCT-HVS v3</code> with Reed-Solomon ECC, spatial tile redundancy (up to 5x), legacy v1/v2 decoding, and standard <code>crc16_ccitt()</code>.</li>
+              <li><strong>Honest Robustness Matrix:</strong> Empirically recovers unmodified PNG, JPEG Q90/Q75, 85% downscale/restore, and 38% bottom erasure; documents non-recovery under unaligned rotation.</li>
+              <li><strong>Forensics &amp; Cloak:</strong> Localized ELA, SSIM tamper deltas, Laplacian noise inconsistency, ORB copy-move clustering, ReportLab PDFs, and HVS-masked PGD cloaking.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="section">
+      <div class="container">
+        <h2>Security &amp; Cryptography Architecture</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>RBAC &amp; API Key Ceilings</h3>
+            <p>Strict role hierarchy blocks non-Owner <code>OWNER</code> escalation. Scoped <code>X-API-Key</code> tokens reject wildcards (<code>*</code>), enforce creator/configured <code>max_role</code> caps, and integrate cleanly with CORS.</p>
+          </article>
+          <article class="card">
+            <h3>Keyring &amp; Signatures</h3>
+            <p>Versioned <code>HmacKeyRing</code> fails closed in production when secrets are omitted; Ed25519 keys support encrypted PKCS8 storage (<code>0o600</code>) and independent public verification endpoints.</p>
+          </article>
+          <article class="card">
+            <h3>SSRF &amp; Secret Hygiene</h3>
+            <p>Outbound webhooks pin validated DNS-resolved IPs directly onto HTTP/TLS sockets, block loopback/private/metadata ranges, disable 3xx redirects, and sign payloads with timestamped HMAC-SHA256 headers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="verification" class="section alt">
+      <div class="container">
+        <h2>Verified Engineering Test Matrix</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Check / Environment</th><th>Scope Verified</th><th>Observed Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Python Unit &amp; Integration Suite</td><td>72 tests (Auth, RBAC, Watermarking, Forensics, Similarity, Rights, Monitoring, Webhooks, Blockchain)</td><td><strong>72 / 72 Passing</strong> (0 fail, 0 skip)</td></tr>
+              <tr><td>Static Code Analysis (Ruff)</td><td>Syntax, undefined/unused symbols, exception chaining &amp; bugbear rules</td><td><strong>All checks passed</strong></td></tr>
+              <tr><td>Frontend TypeScript &amp; Vitest</td><td>Strict typecheck, component workflow specs &amp; Vite production bundle</td><td><strong>tsc exit 0; 7 / 7 Vitest Passing</strong></td></tr>
+              <tr><td>PostgreSQL 18 Live Cluster</td><td>Backup dump, 103-table <code>0001..0004</code> upgrade/downgrade, <code>alembic check</code>, <code>SKIP LOCKED</code></td><td><strong>0 schema drift; 12 / 12 unique worker claims</strong></td></tr>
+              <tr><td>Headless Chrome E2E (Playwright)</td><td>Registration, PNG vault upload, Blockchain/Org/Developer/Discovery navigation</td><td><strong>0 unexpected console/page errors</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="doc-links">
+          <a class="btn-outline" href="docs/ARCHITECTURE_OVERVIEW.md">Architecture Overview</a>
+          <a class="btn-outline" href="docs/SECURITY_DESIGN.md">Security Design</a>
+          <a class="btn-outline" href="docs/VERIFICATION_REPORT.md">Verification Report</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="section">
+      <div class="container">
+        <h2>Recorded Product Walkthrough</h2>
+        <p class="section-sub">Captured locally using synthetic demo workspace fixtures (no private keys or personal paths).</p>
+        <div class="video-frame">
+          <video controls preload="metadata" playsinline>
+            <source src="assets/demo.mp4" type="video/mp4" />
+            Your browser does not support embedded MP4 playback.
+          </video>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>INTECHAIGHT V2 &mdash; Sanitized Public Engineering Showcase</span>
+      <span>Full source repository maintained privately</span>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
