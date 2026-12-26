@@ -1,13 +1,13 @@
 <div align="center">
 
-# INTECHAIGHT V2 — Digital Asset Protection & Copyright Intelligence Platform
+# INTECHAIGHT V2 — Digital Asset Protection, Copyright Intelligence &amp; Forensics Platform
 
-**Full-lifecycle digital image protection, multi-signal similarity intelligence, localized forensics, Ed25519/HMAC provenance, and ZKsync verification — engineered as a zero-mandatory-cost local modular monolith.**
+**Modular monolith uniting `DWT-DCT-SVD` watermarking, multi-signal `CLIP + EfficientNet + RootSIFT` similarity, localized image forensics, `Ed25519` / `HMAC` keyrings, and canonical `SHA-256` Merkle proofs — engineered for commodity CPU execution (`8 GB RAM`, `$0/mo` paid APIs).**
 
-[![Live Interactive Showcase](https://img.shields.io/badge/Live_Demo_&_Portfolio-Visit_Site-2563eb?style=for-the-badge&logo=githubpages&logoColor=white)](https://creatorcause.github.io/intechaight-showcase/)
-[![Python Tests](https://img.shields.io/badge/Python_Tests-72%2F72_Passing-16a34a?style=for-the-badge)](#verification--test-evidence)
-[![Frontend Tests](https://img.shields.io/badge/Vitest_%2B_TSC-7%2F7_Passing-16a34a?style=for-the-badge)](#verification--test-evidence)
-[![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL_18-103_Tables_%C2%B7_Zero_Drift-0284c7?style=for-the-badge)](#system-architecture)
+[![Live Showcase](https://img.shields.io/badge/Live_Demo_&_Merkle_Simulator-GitHub_Pages-2563eb?style=for-the-badge&logo=githubpages&logoColor=white)](https://creatorcause.github.io/intechaight-showcase/)
+[![Backend Tests](https://img.shields.io/badge/Python_Suite-72%2F72_Passing-16a34a?style=for-the-badge)](#verification--test-evidence)
+[![Type Safety](https://img.shields.io/badge/Pyrefly_%7C_Ruff_%7C_TSC-0_Errors-16a34a?style=for-the-badge)](#verification--test-evidence)
+[![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL_18-103_Tables_%C2%B7_SKIP_LOCKED-0284c7?style=for-the-badge)](#systems-architecture)
 
 <br/>
 
@@ -17,21 +17,94 @@
 
 </div>
 
-> **Intellectual Property Notice:** Complete backend, ML pipeline, and smart-contract source code is maintained in a **Private** repository. This public showcase publishes the production architecture, security model, UI previews, verified test/benchmark results, and sanitized technical documentation for technical review and hiring portfolios.
+**Interactive Portfolio Showcase &amp; Live SHA-256 Merkle Verifier:** **https://creatorcause.github.io/intechaight-showcase/**  
+**Author:** [`CreatorCause`](https://github.com/CreatorCause)
+
+> **Intellectual Property &amp; Access Notice:** This public repository publishes the **system architecture, mathematical/algorithmic specifications, security &amp; cryptographic invariants, interactive GitHub Pages Merkle simulator, UI previews, and walkthrough video** for technical reviewers and hiring teams. The complete FastAPI/SQLAlchemy backend, ML/signal-processing kernels, React SPA source, and Solidity codebase reside in a **private repository** and can be walked through live in technical interviews.
 
 ---
 
-## Core Customer Workflow
+## Executive Engineering Summary
 
-`PROTECT` &rarr; `DISCOVER` &rarr; `VERIFY` &rarr; `INVESTIGATE` &rarr; `PRESERVE EVIDENCE`
+**INTECHAIGHT V2** implements the complete operational pipeline **`PROTECT -> DISCOVER -> VERIFY -> INVESTIGATE -> PRESERVE EVIDENCE`** without collapsing distinct verification domains into a single misleading ownership heuristic. Every signal — cryptographic hash equality, watermark ECC recovery, perceptual/deep similarity, blockchain anchor state, and rights claim evidence — is persisted and surfaced independently in a **103-table PostgreSQL 18 modular monolith**.
 
-Each verification signal is reported **independently** — cryptographic digest equality, watermark extraction, similarity heuristics, blockchain anchoring, and rights claims are never collapsed into a single misleading "legal ownership" score.
+### Algorithmic &amp; Systems Invariants Matrix
+
+| Subsystem | Computer Science, Math &amp; Cryptography Concepts Applied | Complexity / Verified Guarantee |
+| :--- | :--- | :--- |
+| **Invisible Watermarking (`DWT-DCT-SVD v4`)** | `YCrCb` luma isolation &rarr; 1-level 2D Haar DWT (`LL1`) &rarr; `4x4` orthonormal 2D DCT &rarr; SVD `s0` adaptive HVS differential on `(b[1,2], b[2,1])` + `GF(2^8)` Reed-Solomon ECC (`t_header=3`, `t_payload=5` bytes) + `{5,3,1}` tile soft-combining | `O(H * W)` linear pixel pass; 4-pass closed-loop verify-on-encode + `CRC-16/CCITT-FALSE` (`0x1021`) check &amp; legacy `v1..v4` backward decode |
+| **Multi-Signal Similarity &amp; Alignment** | $D_4$ dihedral-8 multi-hash (`pHash/dHash/wHash`), `6`-region `EfficientNet-B0` matrix `[6, 6]`, `2`-region `CLIP ViT-B/32` `512-D` `visual_projection` matrix `[2, 2]`, `RootSIFT` ($L_1 ightarrow \sqrt{\cdot} ightarrow L_2$) + Lowe `0.75` ratio + `USAC_MAGSAC` homography + `HSV` Bhattacharyya distance | Sub-region crop detection ($\max_{	ext{sub}} - 	ext{global} > 0.035$); calibrated over `15` transforms via exact Mann-Whitney $U$ `ROC-AUC` &amp; threshold sweep |
+| **Adversarial Cloak &amp; Image Forensics** | Projected Gradient Descent ($L_\infty \le \epsilon / 255$) with Sobel edge-saliency mask; `8x8` MAD z-score (`z >= 1.6`) across `ELA (Q=90)`, aligned `SSIM` delta, Laplacian noise variance, and `ORB` (`400` pts) shift-vector clustering | Quantifies resulting cosine drift on both `EfficientNet-B0` &amp; `CLIP ViT-B/32` without overclaiming universal immunity |
+| **Worker Concurrency &amp; Scheduling** | PostgreSQL `SELECT ... FOR UPDATE SKIP LOCKED` lease acquisition + `idempotency_key` deduplication + exponential backoff (`RETRYING` &rarr; `DEAD_LETTER`) + UTC-normalized cron tick dispatcher | `12/12` disjoint worker claims verified under 4-thread concurrency on live PostgreSQL 18 (`0` double-claims); single-concurrency fits `8 GB RAM` |
+| **Cryptographic Provenance &amp; Security** | Versioned `HmacKeyRing` (`hmac_key_id` rotation, fail-closed outside dev) + PKCS8 encrypted `Ed25519` (`0o600`) + foreign-key pinned `ProtectionManifest.asset_version_id` + non-escalating `OWNER` RBAC + `max_role` API keys | Zero TOCTOU DNS rebinding (`_PinnedHTTPSConnection` pins validated non-private IP onto socket, blocks 3xx redirects); earlier manifests stay valid across later asset versions |
+| **Merkle Anchoring &amp; ABI Introspection** | Canonical `(imageHash \|\| fpHash \|\| wmHash)` leaf in `O(N)` sorted-pair SHA-256 Merkle tree + `O(log2 N)` sibling proof; `/blockchain/capabilities` ABI vs. `.sol` inspection | Single-asset registration and batch Merkle leaves share one canonical digest helper; honest UI gating prevents advertising uncompiled v2 on-chain calls |
+
+---
+
+## Systems Architecture
+
+```mermaid
+flowchart TB
+    subgraph Client["Presentation Tier (React 18 + TypeScript + Vite)"]
+        SPA["21 Feature Views<br/>(Cookie Auth + X-CSRF-Token + TanStack Query + Zod)"]
+    end
+
+    subgraph API["Modular Monolith API Tier (FastAPI + Pydantic v2)"]
+        AUTH["Auth, Strict OWNER RBAC<br/>& Scoped X-API-Key Ceiling"]
+        SVC["16 Domain Services<br/>(Assets, Protection, Intelligence, Forensics, Rights, Discovery, Agents, Evidence)"]
+        WH["SSRF-Pinned Webhook Dispatcher<br/>(Socket IP Pinning + Zero Redirects + HMAC-SHA256)"]
+    end
+
+    subgraph Data["Persistence & Async Execution Tier"]
+        PG[("PostgreSQL 18 (103 Tables)<br/>Asset Identity Graph · Alembic 0001..0004")]
+        STORE["LocalStorageAdapter<br/>(UUID Storage Keys · Traversal Guard)"]
+        KEYS["HmacKeyRing + Ed25519 KeyStore<br/>(0o600 PKCS8 Outside DB Tables)"]
+        WORKER["Lease Worker Runner<br/>(FOR UPDATE SKIP LOCKED + Scheduled Monitoring/TX Ticks)"]
+    end
+
+    subgraph Compute["Domain Compute & Provenance Kernels"]
+        ML["CLIP ViT-B/32 (512-D) · EfficientNet-B0<br/>RootSIFT + USAC_MAGSAC · D4 Perceptual Hash"]
+        WM["DWT-DCT-SVD v4 · DCT-HVS v3 · RS ECC<br/>HVS-PGD Cloak · ELA/SSIM/ORB Forensics · PDF"]
+        CHAIN["ZKsync Provider Adapter + Sorted-Pair SHA-256 Merkle Engine"]
+    end
+
+    SPA -->|"HTTPS / JSON + CSRF / Scoped API Key"| AUTH --> SVC
+    SVC --> PG
+    SVC --> STORE
+    SVC --> KEYS
+    SVC -->|"Enqueue Idempotent Job"| PG
+    SVC -->|"HMAC Signed Webhook"| WH
+    PG -->|"SKIP LOCKED Claim + Lease Heartbeat"| WORKER
+    WORKER --> ML
+    WORKER --> WM
+    WORKER --> CHAIN
+```
+
+---
+
+## Watermark Header &amp; Epistemic Verification Pipeline
+
+### `DWT-DCT-SVD v4` Bitstream Framing
+```text
+[ Header Block (80 bits = 10 bytes) ] -> [ Payload Tile 1..reps (reps in {1, 3, 5}) ]
+   |-- Bytes 0..3 : "I4" | payload_len (1B) | tile_reps (1B)
+   |-- Bytes 4..9 : Systematic GF(2^8) RSCodec(6) Parity (corrects <= 3 byte errors)
+   |-- Each Tile  : RSCodec(10) over (UTF-8 payload || 2-byte integrity tag)
+```
+
+### Epistemic Separation of Verification Dimensions
+INTECHAIGHT never averages unrelated legal and statistical measurements into one opaque score:
+1. **Cryptographic Integrity:** `SHA-256` &amp; `Keccak-256` byte equality + pixel-level digest (`manifest.pixel_sha256`).
+2. **Manifest &amp; Asymmetric Signature:** `HmacKeyRing` (`hmac_key_id`) &amp; independent `Ed25519` public-key verification bound via `asset_version_id`.
+3. **Watermark Recovery &amp; Quality:** Decoded secret payload, extraction confidence (`soft-combined` vs `tile-k`), `crc_verified`, `PSNR (dB)`, and luminance `SSIM`.
+4. **Similarity &amp; Derivative Evidence:** Separate perceptual, `EfficientNet-B0`, `CLIP`, `RootSIFT + USAC_MAGSAC` inliers, and color histogram components with explicit limitations.
+5. **Blockchain &amp; Legal Claims:** Explicit TX state machine (`CREATED -> SUBMITTED -> PENDING -> CONFIRMED -> VERIFIED / REVERTED / DROPPED`) separated from rights documentation and legal adjudication.
 
 ---
 
 ## Product Interface Gallery
 
-| Landing & Verification Portal | Asset Vault (Dual-Digest Ingest) | Watermark Studio (`DWT-DCT-SVD v4`) |
+| Landing &amp; Public Verification | Asset Vault (Dual-Hash Ingest) | Watermark Studio (`DWT-DCT-SVD v4`) |
 | :---: | :---: | :---: |
 | ![Landing Portal](assets/screens/01_landing.png) | ![Asset Vault](assets/screens/03_vault.png) | ![Watermark Studio](assets/screens/04_watermark.png) |
 
@@ -39,58 +112,22 @@ Each verification signal is reported **independently** — cryptographic digest 
 | :---: | :---: |
 | ![Provenance Center](assets/screens/05_provenance.png) | ![Evidence Center](assets/screens/06_evidence.png) |
 
-> **Full Video Walkthrough:** Watch the embedded local workflow walkthrough directly on **[https://creatorcause.github.io/intechaight-showcase/#demo](https://creatorcause.github.io/intechaight-showcase/#demo)**.
-
 ---
 
-## System Architecture
+## Verification &amp; Test Evidence
 
-```mermaid
-flowchart LR
-    UI["React 18 + TypeScript + Vite SPA<br/>(21 Feature Views, Cookie + CSRF)"] --> API["FastAPI Modular Monolith<br/>(207 Operations / 162 Paths / 16 Services)"]
-    API --> DB[("PostgreSQL 18<br/>103 Tables &middot; Alembic 0001..0004")]
-    API --> FS["LocalStorageAdapter<br/>(UUID Keys &middot; Path-Traversal Guard)"]
-    DB --> W["Single-Concurrency Worker<br/>(FOR UPDATE SKIP LOCKED + Cron Ticks)"]
-    W --> ENG["AI, Watermark & Forensic Engines<br/>(CLIP ViT-B/32 &middot; EffNet-B0 &middot; RootSIFT &middot; DWT-DCT-SVD)"]
-    W --> BC["ZKsync Provider Adapter<br/>(Canonical Digest + SHA-256 Merkle Batching)"]
-    API --> WH["SSRF-Pinned Webhooks & Notifications<br/>(HMAC-SHA256 Signed + Retry Queue)"]
-```
-
----
-
-## Key Engineering Highlights
-
-### 1. Application Security & Cryptography
-- **Strict Tenant Isolation & Role Hierarchy:** `OWNER` promotion, demotion, and removal are restricted solely to active `OWNER`s; all workspace assets, jobs, investigations, and webhooks are tenant-scoped.
-- **Scoped API Keys (`X-API-Key`):** Wildcard `*` scopes are blocked, keys enforce an explicit `max_role` ceiling bounded by the issuer's role, and CORS headers support scoped API access cleanly.
-- **Versioned Key Management:** `HmacKeyRing` enforces configured HMAC secrets outside development (while preserving historical `hmac_key_id` rotation verification), and Ed25519 keys support encrypted PKCS8 storage with `0o600` permissions.
-- **SSRF & DNS-Rebinding Defense:** Outbound webhook dispatch resolves host IPs directly at connect time, rejects private/loopback/link-local/metadata ranges, pins the validated socket IP, disables HTTP 3xx redirects, and signs payloads with `X-Intechaight-Signature`.
-- **Human-Approved Consequential Actions:** Automated agent workflows can propose `open_investigation` or `draft_takedown`, executing downstream only after authorized human approval.
-
-### 2. Applied AI, Watermarking & Forensics (CPU / 8 GB RAM Budget)
-- **Similarity Intelligence:** Combines **CLIP ViT-B/32 (`512-D` projected features)**, **EfficientNet-B0**, 8-orientation perceptual hashes (`pHash`/`dHash`/`wHash`), and **RootSIFT + `USAC_MAGSAC`** homography, benchmarked across synthetic (`synthetic_v1`, 8 pairs) and real artwork (`realistic_v2`, 15 pairs) datasets with exact Mann-Whitney ROC-AUC and threshold calibration sweeps.
-- **Watermarking & Backward Compatibility:** Implements **DWT-DCT-SVD v4**, **DCT-HVS v3**, Reed-Solomon ECC, spatial tile repetition (up to `5x`), legacy `v1/v2` decoders, and both legacy `_crc16()` and standard `crc16_ccitt()`. Empirically measures survival across clean PNG, JPEG Q90/Q75, 85% downscale/restore, and 38% bottom cropping while documenting unaligned rotation limitations honestly.
-- **Forensics & AI Cloak:** Localized JPEG ELA maps, aligned SSIM tamper deltas, Laplacian noise inconsistency, ORB copy-move clustering, HVS-masked PGD adversarial cloaking, and ReportLab court-style PDF + dual-signed JSON evidence bundles.
-
-### 3. Blockchain & Data Integrity
-- **Exact Version-Bound Manifests:** `ProtectionManifest` rows bind via foreign key (`asset_version_id`) directly to the exact protected PNG version they certify, preventing newer versions from breaking older manifest verification.
-- **ABI Introspection & Canonical Hashing:** `/api/v1/blockchain/capabilities` inspects the compiled v1 ABI vs. v2 Solidity source transparently, gating non-deployed v2 operations in the UI while aligning single-asset registration and SHA-256 Merkle batch roots on one canonical hash function.
-
----
-
-## Verification & Test Evidence
-
-| Verification Target | Execution Mode | Verified Result |
+| Verification Target | Execution Mode &amp; Scope | Observed Result |
 | :--- | :--- | :--- |
-| **Python Regression Suite** | Isolated SQLite (`0001..0004` Alembic migrations), local CPU CLIP/EffNet inference, mocked ZKsync RPC & webhook transport | **`72 / 72` Passing** (`0` failures, `0` skips) |
-| **Python Static Analysis (Ruff)** | Syntax, undefined/unused symbols, bugbear & exception-chaining rules (`E9, F, B006..B904, PLE, E711..E722`) | **All checks passed** |
-| **Frontend TypeScript & Vitest** | `tsc -b --noEmit`, React Testing Library specs (`mock fetch`), Vite production build | **`0` TS errors &middot; `7 / 7` Vitest Passing** |
-| **PostgreSQL 18 Live Cluster** | `pg_dump` backup, `0001..0004` upgrade & downgrade reversibility, `alembic check`, 4-worker `FOR UPDATE SKIP LOCKED` concurrency | **Zero schema drift &middot; `12 / 12` unique job claims** |
-| **Headless Chrome E2E (Playwright)** | Live Uvicorn + compiled React bundle (`frontend/dist`) across registration, upload, Blockchain, Org, Developer & Discovery views | **`0` unexpected console/page errors** |
+| **Python Regression &amp; Unit Suite** | `unittest discover -s tests -v`: Auth, RBAC escalation, API keys, CORS, SSRF pinning, HmacKeyRing, manifest version binding, watermarking `v1..v4`, `crc16_ccitt`, forensics, similarity calibration (`synthetic_v1` &amp; `realistic_v2`), rights, monitoring scheduler, agents, webhooks &amp; Merkle trees | **`72 / 72` Passing** (`0` failures, `0` skipped) |
+| **Static Type &amp; Lint Tooling** | Meta **Pyrefly** (`pyrefly check` with `pyrefly.toml`), **Ruff** (`ruff check .`), and React **TypeScript** (`tsc -b --noEmit`) | **`0` Pyrefly errors &middot; `0` Ruff errors &middot; `0` TS errors** |
+| **Frontend Component Tests &amp; Bundle** | **Vitest** (`jsdom` + React Testing Library) + **Vite** production bundle (`frontend/dist`) | **`7 / 7` Vitest Passing** &middot; Clean Vite build |
+| **Live PostgreSQL 18 Cluster** | `pg_dump` backup, `0001..0004` Alembic upgrade &amp; `0004..0001` downgrade reversibility, `alembic check` schema drift, and 4-worker `FOR UPDATE SKIP LOCKED` stress test | **`0` schema drift (`103` tables) &middot; `12 / 12` unique job claims** |
+| **Live Chrome Browser E2E** | Headless Chromium via **Playwright** driving compiled React bundle + live Uvicorn server + live GitHub Pages check | **`0` unexpected console/page/HTTP errors** |
 
 ---
 
-## Technical Documentation
-- [Architecture Overview](docs/ARCHITECTURE_OVERVIEW.md)
-- [Security Design Summary](docs/SECURITY_DESIGN.md)
-- [Verification Report & Limitations](docs/VERIFICATION_REPORT.md)
+## Architecture &amp; Technical Documentation
+- [Architecture Overview](docs/ARCHITECTURE_OVERVIEW.md) — Modular monolith tiers, state machines, and 103-table data topology
+- [Algorithms, Math &amp; Concurrency Invariants](docs/ALGORITHMS_AND_INVARIANTS.md) — Formal signal-processing formulas, complexity bounds, and similarity calibration protocol
+- [Security Design](docs/SECURITY_DESIGN.md) — Threat controls, RBAC/API-key bounds, HmacKeyRing/Ed25519 key management, and TOCTOU-free SSRF defense
+- [Verification Report &amp; Honest Limitations](docs/VERIFICATION_REPORT.md) — Observed test outputs, live PG18 concurrency proof, and documented boundaries

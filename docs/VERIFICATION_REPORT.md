@@ -1,13 +1,13 @@
-# INTECHAIGHT V2 — Verification Report Summary
+# INTECHAIGHT V2 — Verification Report & Documented Limitations
 
-| Suite / Audit Target | Execution Mode | Verified Result |
+| Check / Target | Execution Context | Verified Result |
 | :--- | :--- | :--- |
-| **Static Analysis (Ruff)** | Syntax, undefined/unused symbols, bugbear & exception-chaining checks | **All checks passed** |
-| **Python Test Suite** | Isolated temp DB (`0001..0004` Alembic migrations), CPU ML inference, mocked RPC/webhook HTTP | **72 / 72 Passing** (`0` fail, `0` skip) |
-| **Frontend TypeScript & Vitest** | `tsc -b --noEmit`, React Testing Library specs (`mock fetch`), Vite build | **`0` TS errors; `7 / 7` Vitest Passing** |
-| **PostgreSQL 18 Cluster** | Live PG18 dump backup, `0001..0004` upgrade & downgrade reversibility, `alembic check`, 4-worker `FOR UPDATE SKIP LOCKED` | **0 schema drift; 12 / 12 unique worker claims** |
-| **Live Browser E2E (Chrome)** | Headless Chromium via Playwright against compiled bundle + live FastAPI backend | **0 unexpected console/page errors** |
+| **Python Suite (`72` tests)** | Temp SQLite (`0001..0004`), CPU CLIP/EffNet, mocked RPC &amp; webhook transport | **`72 / 72` Passing** (`0` failures, `0` skipped) |
+| **Static Type &amp; Lint** | Meta **Pyrefly**, **Ruff**, **TypeScript `tsc -b --noEmit`** | **`0` Pyrefly errors &middot; `0` Ruff errors &middot; `0` TS errors** |
+| **Frontend Suite** | **Vitest** (`jsdom` + mocked `fetch`) + **Vite** build | **`7 / 7` Passing** &middot; Clean `dist/` bundle |
+| **PostgreSQL 18 Live Cluster** | Real PG18 dump backup, `0001..0004` upgrade/downgrade, `alembic check`, 4-worker `FOR UPDATE SKIP LOCKED` | **Zero schema drift (`103` tables) &middot; `12/12` unique job claims** |
+| **Headless Chrome E2E** | **Playwright** Chromium on live FastAPI + compiled React bundle, plus live GitHub Pages check | **`0` unexpected console/page/HTTP errors** |
 
-## Documented Boundaries & Limitations
-- Smart contract `.sol` source includes v2 batch/transfer methods while the compiled ABI / testnet deployment verified in CI remains v1; runtime capability inspection discloses this boundary cleanly without advertising nonfunctional on-chain actions.
-- Frequency-domain watermarking (`DWT-DCT-SVD v4` / `DCT-HVS v3`) survives lossless PNG, JPEG Q90/Q75, moderate scaling, and partial cropping via spatial tiling, and honestly reports non-recovery under unaligned 90-degree geometric rotation.
+## Honest Engineering Boundaries
+- **Blockchain Contract Deployment:** Deployed Chain `300` artifact verified in CI remains **v1 ABI** while `zksync/contracts/ImageRegistry.sol` contains uncompiled **v2** batch/transfer methods; capability gating discloses this cleanly, and Hardhat `compile` requires Node 20/22 LTS rather than Node 26.
+- **Watermark Geometric Limits:** Frequency-domain watermarking survives lossless PNG, JPEG `Q90`/`Q75`, `85%` resize/restore, and `38%` bottom erasure, while unaligned `90`-degree geometric rotation and highlight-clipping exposure shifts exceed its non-pilot spatial framing &mdash; measured and disclosed via `evaluate_watermark_robustness()`.

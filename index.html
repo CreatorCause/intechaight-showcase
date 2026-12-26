@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>INTECHAIGHT V2 — Digital Asset Protection &amp; Copyright Intelligence Portfolio</title>
+  <title>INTECHAIGHT V2 — Systems Architecture, Applied CV &amp; Provenance Showcase</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='white'%3EIC%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -14,16 +14,17 @@
         <span class="brand-badge">IC</span>
         <div>
           <div class="brand-title">INTECHAIGHT V2</div>
-          <div class="brand-sub">Engineering Portfolio Showcase &middot; Iniyavan K</div>
+          <div class="brand-sub">Systems Architecture &amp; Applied AI Showcase &middot; Iniyavan K</div>
         </div>
       </a>
       <nav class="nav" aria-label="Primary Navigation">
         <a href="#gallery">UI Gallery</a>
         <a href="#architecture">Architecture</a>
-        <a href="#engines">AI &amp; Forensics</a>
+        <a href="#algorithms">Algorithms &amp; Math</a>
+        <a href="#merkle-sim">Merkle Simulator</a>
         <a href="#security">Security</a>
         <a href="#verification">Verification</a>
-        <a href="#demo">Demo Video</a>
+        <a href="#demo">Walkthrough</a>
         <a class="nav-cta" href="https://github.com/CreatorCause/intechaight-showcase" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
       </nav>
     </div>
@@ -33,17 +34,19 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="pill">Full-Stack &middot; Applied AI / CV &middot; AppSec &middot; Blockchain Provenance</div>
-          <h1>Protect, Verify &amp; Investigate Digital Visual Assets with Auditable Provenance</h1>
+          <div class="pill">Project 1 &middot; Modular Monolith &middot; Applied CV &middot; Cryptography &middot; PostgreSQL 18</div>
+          <h1>Protect, Verify &amp; Investigate Visual Assets with Deterministic Provenance</h1>
           <p class="lead">
-            A local-first modular monolith engineered to run cleanly on commodity CPU hardware
-            (Intel i5, 8 GB RAM, $0 mandatory paid APIs), uniting deep &amp; perceptual visual similarity,
-            invisible Reed-Solomon watermarking, localized forensics, Ed25519 provenance, and ZKsync anchoring.
+            A local-first engineering platform running completely on commodity CPU hardware (8 GB RAM,
+            $0/mo mandatory paid APIs), combining <strong>2D Haar DWT-DCT-SVD</strong> watermarking with
+            <strong>GF(2&sup8;) Reed-Solomon ECC</strong>, <strong>CLIP ViT-B/32 + EfficientNet-B0 + RootSIFT/USAC_MAGSAC</strong>
+            similarity, <strong>L&infin; HVS-PGD</strong> cloaking, <strong>Ed25519 / HmacKeyRing</strong>, and
+            <strong>SHA-256 Merkle</strong> provenance.
           </p>
           <div class="hero-actions">
-            <a class="btn-primary" href="#demo">Watch Full Walkthrough</a>
-            <a class="btn-outline" href="#gallery">Inspect UI Screens</a>
-            <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase" target="_blank" rel="noopener noreferrer">View GitHub README</a>
+            <a class="btn-primary" href="#merkle-sim">Try Merkle Proof Simulator</a>
+            <a class="btn-outline" href="#demo">Watch Full Walkthrough</a>
+            <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase" target="_blank" rel="noopener noreferrer">View Technical README</a>
           </div>
           <div class="workflow-bar" role="region" aria-label="Customer lifecycle workflows">
             <span>PROTECT</span> &rarr; <span>DISCOVER</span> &rarr; <span>VERIFY</span> &rarr;
@@ -51,61 +54,56 @@
           </div>
         </div>
         <div class="hero-preview">
-          <button class="preview-frame" data-lightbox="assets/screens/02_overview.png" data-caption="Workspace Overview — Live Telemetry, Assets, Collections, Similarity &amp; ZKsync Adapter Status">
+          <button class="preview-frame" data-lightbox="assets/screens/02_overview.png" data-caption="Workspace Overview — Real-Time Telemetry, Asset Vault Counts, Worker Queue &amp; ZKsync Adapter Introspection">
             <img src="assets/screens/02_overview.png" alt="INTECHAIGHT V2 Workspace Overview Dashboard" />
-            <span class="preview-tag">Click to enlarge &middot; 21 Integrated Views</span>
+            <span class="preview-tag">Click to inspect full resolution &middot; 21 Composite Views</span>
           </button>
         </div>
       </div>
 
       <div class="container">
         <div class="stats-grid">
-          <div class="stat-card"><strong>207</strong><span>FastAPI Operations (162 Paths)</span></div>
-          <div class="stat-card"><strong>103</strong><span>PostgreSQL 18 Tables (Alembic 0001&ndash;0004)</span></div>
-          <div class="stat-card"><strong>72 / 72</strong><span>Python Regression Tests Passing</span></div>
-          <div class="stat-card"><strong>7 / 7</strong><span>Vitest Specs + Chrome E2E Verified</span></div>
-          <div class="stat-card"><strong>$0 / mo</strong><span>Mandatory Paid Dependencies</span></div>
+          <div class="stat-card"><strong>207 Ops</strong><span>162 FastAPI Paths / 16 Services</span></div>
+          <div class="stat-card"><strong>103 Tables</strong><span>PostgreSQL 18 (Alembic 0001&ndash;0004)</span></div>
+          <div class="stat-card"><strong>72 / 72</strong><span>Python Regression Suite Passing</span></div>
+          <div class="stat-card"><strong>0 Errors</strong><span>Pyrefly &middot; Ruff &middot; TypeScript Strict</span></div>
+          <div class="stat-card"><strong>$0 / mo</strong><span>Mandatory Cloud / Paid API Cost</span></div>
         </div>
         <p class="privacy-note">
-          <strong>IP Protection Notice:</strong> Full proprietary application code lives in a <strong>Private</strong> repository.
-          This public portfolio hosts sanitized architecture documentation, benchmark evidence, UI screens, and a local workflow video.
-          Live technical walkthroughs are available on request during interviews.
+          <strong>IP Protection Notice:</strong> Complete backend, ML, and Solidity source code resides in a <strong>Private</strong> repository.
+          This showcase presents formal system architecture, cryptographic invariants, live WebCrypto verification, UI previews, and a full local walkthrough video.
         </p>
       </div>
     </section>
 
     <section id="gallery" class="section alt">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Product Interface Gallery</h2>
-            <p class="section-sub">Captured from the compiled React 18 + Vite application running locally against FastAPI and PostgreSQL. Click any screen to inspect full size.</p>
-          </div>
-        </div>
+        <h2>Product Interface Gallery</h2>
+        <p class="section-sub">Captured from the live React 18 + Vite application backed by FastAPI and PostgreSQL. Click any screen to enlarge.</p>
         <div class="gallery-grid">
-          <button class="shot-card" data-lightbox="assets/screens/01_landing.png" data-caption="Platform Landing &amp; Public Evidence Verification Portal">
+          <button class="shot-card" data-lightbox="assets/screens/01_landing.png" data-caption="Landing &amp; Token-Scoped Public Evidence Verification Entry">
             <img src="assets/screens/01_landing.png" alt="Platform Landing Screen" loading="lazy" />
-            <div class="shot-meta"><strong>Platform Portal</strong><span>Landing &amp; public verification entry</span></div>
+            <div class="shot-meta"><strong>Platform Portal</strong><span>Landing &amp; unauthenticated verifier</span></div>
           </button>
-          <button class="shot-card" data-lightbox="assets/screens/03_vault.png" data-caption="Asset Vault — Dual SHA-256 / Keccak-256 Digests, Legal Hold &amp; Async Queuing">
+          <button class="shot-card" data-lightbox="assets/screens/03_vault.png" data-caption="Asset Vault — Dual SHA-256 / Keccak-256 Ingest, Legal Holds &amp; Async Fingerprinting">
             <img src="assets/screens/03_vault.png" alt="Asset Vault Screen" loading="lazy" />
-            <div class="shot-meta"><strong>Asset Vault</strong><span>Dual-hash ingest &amp; bulk holds</span></div>
+            <div class="shot-meta"><strong>Asset Vault</strong><span>Dual-digest ingest &amp; bulk holds</span></div>
           </button>
-          <button class="shot-card" data-lightbox="assets/screens/04_watermark.png" data-caption="Watermark Studio — DWT-DCT-SVD v4 &amp; DCT-HVS v3 Embedding &amp; Robustness Testing">
+          <button class="shot-card" data-lightbox="assets/screens/04_watermark.png" data-caption="Watermark Studio — DWT-DCT-SVD v4 &amp; DCT-HVS v3 Closed-Loop Encoding">
             <img src="assets/screens/04_watermark.png" alt="Watermark Studio Screen" loading="lazy" />
-            <div class="shot-meta"><strong>Watermark Studio</strong><span>Reed-Solomon + closed-loop verification</span></div>
+            <div class="shot-meta"><strong>Watermark Studio</strong><span>Haar DWT + DCT-SVD + RS ECC</span></div>
           </button>
-          <button class="shot-card" data-lightbox="assets/screens/05_provenance.png" data-caption="Provenance Center — Ed25519 Key Lifecycle, Signed Manifests &amp; C2PA Inspection">
+          <button class="shot-card" data-lightbox="assets/screens/05_provenance.png" data-caption="Provenance Center — Ed25519 Key Rotation, Signed Manifests &amp; C2PA Inspection">
             <img src="assets/screens/05_provenance.png" alt="Provenance Center Screen" loading="lazy" />
-            <div class="shot-meta"><strong>Provenance Center</strong><span>Ed25519 rotation &amp; manifest signing</span></div>
+            <div class="shot-meta"><strong>Provenance Center</strong><span>Ed25519 PKCS8 &amp; manifest signing</span></div>
           </button>
-          <button class="shot-card" data-lightbox="assets/screens/06_evidence.png" data-caption="Evidence Center — ReportLab Legal PDFs, Dual-Signed JSON &amp; Public Verification Links">
+          <button class="shot-card" data-lightbox="assets/screens/06_evidence.png" data-caption="Evidence Center — ReportLab Forensic PDFs, Dual-Signed JSON &amp; Public Links">
             <img src="assets/screens/06_evidence.png" alt="Evidence Center Screen" loading="lazy" />
-            <div class="shot-meta"><strong>Evidence Center</strong><span>PDF/JSON packages &amp; public verify</span></div>
+            <div class="shot-meta"><strong>Evidence Center</strong><span>Forensic PDFs &amp; dual-signed JSON</span></div>
           </button>
-          <button class="shot-card" data-lightbox="assets/screens/02_overview.png" data-caption="Workspace Overview — Real-Time Counts, Job Queue Telemetry &amp; Blockchain Adapter Status">
+          <button class="shot-card" data-lightbox="assets/screens/02_overview.png" data-caption="Workspace Overview — Multi-Tenant Telemetry &amp; ZKsync Capability Adapter">
             <img src="assets/screens/02_overview.png" alt="Workspace Overview Screen" loading="lazy" />
-            <div class="shot-meta"><strong>Workspace Telemetry</strong><span>Tenant KPIs &amp; worker job status</span></div>
+            <div class="shot-meta"><strong>Workspace Telemetry</strong><span>Tenant KPIs &amp; worker job queue</span></div>
           </button>
         </div>
       </div>
@@ -113,101 +111,130 @@
 
     <section id="architecture" class="section">
       <div class="container">
-        <h2>Modular Monolith Architecture</h2>
-        <p class="section-sub">Engineered as one cohesive, auditable runtime without unnecessary microservice complexity.</p>
+        <h2>Systems Architecture &amp; Concurrency</h2>
+        <p class="section-sub">Engineered as a deterministic modular monolith with explicit transactional and cryptographic boundaries.</p>
         <div class="tabs" role="tablist">
-          <button class="tab active" data-tab="stack">Stack Boundaries</button>
-          <button class="tab" data-tab="data">103-Table Identity Graph</button>
-          <button class="tab" data-tab="blockchain">ZKsync &amp; Merkle Alignment</button>
+          <button class="tab active" data-tab="stack">Modular Monolith Tiers</button>
+          <button class="tab" data-tab="worker">Worker SKIP LOCKED &amp; Identity Graph</button>
+          <button class="tab" data-tab="epistemic">Epistemic Signal Separation</button>
         </div>
         <div class="tab-panel active" id="panel-stack">
           <div class="grid-3">
             <article class="card">
-              <h3>Frontend (React 18 + TS)</h3>
-              <p>21 typed views built with Vite, Tailwind CSS, TanStack Query, React Hook Form + Zod, cookie+CSRF auth flows, and role-aware controls.</p>
+              <h3>React 18 + TypeScript SPA</h3>
+              <p>21 typed views built with Vite, Tailwind CSS, TanStack Query, React Hook Form + Zod validation, cookie+CSRF auth flows, and role-aware controls.</p>
             </article>
             <article class="card">
-              <h3>Backend API (FastAPI + SQLAlchemy 2.x)</h3>
-              <p>207 OpenAPI operations across 16 domain services (Identity, Assets, Protection, Intelligence, Forensics, Rights, Discovery, Investigations, Evidence, Webhooks).</p>
+              <h3>FastAPI Service Core</h3>
+              <p>207 OpenAPI endpoints across 16 isolated service modules (Identity, Assets, Protection, Intelligence, Forensics, Rights, Discovery, Agents, Evidence, Developer Webhooks).</p>
             </article>
             <article class="card">
-              <h3>Background Worker &amp; Storage</h3>
-              <p>Lease-based single-concurrency worker using PostgreSQL <code>FOR UPDATE SKIP LOCKED</code>, idempotent keys, backoff retries, and scheduled monitoring/TX ticks.</p>
+              <h3>PostgreSQL 18 + KeyStore</h3>
+              <p>103 tables via 4 reversible Alembic migrations (`0001..0004`); PKCS8 Ed25519 keys &amp; versioned `HmacKeyRing` files reside strictly outside SQL rows.</p>
             </article>
           </div>
         </div>
-        <div class="tab-panel" id="panel-data">
+        <div class="tab-panel" id="panel-worker">
           <div class="grid-2">
+            <article class="card">
+              <h3>Atomic Lease Worker (`FOR UPDATE SKIP LOCKED`)</h3>
+              <p>Single-concurrency background worker claims queued jobs via PostgreSQL row-level skip locks, preventing duplicate execution across concurrent workers (verified `12/12` disjoint claims across 4 threads), enforcing idempotency keys, and running scheduled monitoring + TX reconciliation ticks.</p>
+            </article>
             <article class="card">
               <h3>Persisted Asset Identity Graph</h3>
-              <p>Models explicit lineage edges across originals, protected copies, watermarked versions, similarity candidates, ownership claims, licenses, investigations, and evidence packages &mdash; keeping technical indicators strictly separate from legal ownership.</p>
-            </article>
-            <article class="card">
-              <h3>Reversible PostgreSQL 18 Migrations</h3>
-              <p>Verified live on PostgreSQL 18 across <code>0001..0004</code> upgrade, <code>0004..0001</code> downgrade reversibility, <code>alembic check</code> zero-drift validation, and 4-worker concurrency tests (<code>12/12</code> disjoint claims).</p>
+              <p>Captures explicit typed edges across originals, protected copies, watermarked versions, similarity matches, rights claims, licenses (enforcing expiry &amp; exclusivity windows), investigations, and signed evidence packages.</p>
             </article>
           </div>
         </div>
-        <div class="tab-panel" id="panel-blockchain">
+        <div class="tab-panel" id="panel-epistemic">
           <div class="grid-2">
             <article class="card">
-              <h3>Unified Canonical Hash &amp; Merkle Roots</h3>
-              <p>Single-asset on-chain registration and SHA-256 Merkle batch anchoring share one canonical hash function over asset SHA-256, perceptual fingerprint digest, and watermark digest, rejecting empty or duplicate batches.</p>
+              <h3>Strict Separation of Evidence Domains</h3>
+              <p>Cryptographic hashes (`SHA-256`/`Keccak-256`), watermark extraction (`RS + CRC`), visual similarity heuristics (`CLIP/EffNet/RootSIFT`), blockchain anchors (`v1 ABI / Merkle`), and legal ownership claims are never collapsed into one misleading ownership percentage.</p>
             </article>
             <article class="card">
-              <h3>Honest ABI Capability Gating</h3>
-              <p>Runtime ABI inspection (<code>/api/v1/blockchain/capabilities</code>) cleanly differentiates the compiled v1 deployed contract from uncompiled v2 batch/transfer Solidity source without misleading UI claims.</p>
+              <h3>ABI Capability Gating</h3>
+              <p>`/api/v1/blockchain/capabilities` inspects compiled ABI artifacts vs. `.sol` source so uncompiled v2 Solidity functions are honestly disclosed and gated rather than brokenly advertised.</p>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="engines" class="section alt">
+    <section id="algorithms" class="section alt">
       <div class="container">
-        <h2>AI, Watermarking &amp; Image Forensics</h2>
+        <h2>Algorithms, Signal Processing &amp; ML Pipelines</h2>
         <div class="grid-2">
           <article class="card">
-            <h3>Multi-Signal Visual Similarity &amp; Calibration</h3>
+            <h3>DWT-DCT-SVD v4 + GF(2&sup8;) Reed-Solomon</h3>
             <ul>
-              <li><strong>Feature Signals:</strong> <code>CLIP ViT-B/32</code> (512-D projected embeddings), <code>EfficientNet-B0</code>, 8-orientation pHash/dHash/wHash, RootSIFT + <code>USAC_MAGSAC</code> homography.</li>
-              <li><strong>Empirical Evaluation:</strong> Evaluated on both <code>synthetic_v1</code> (8 pairs) and <code>realistic_v2</code> (15 real transformed &amp; unrelated pairs) reporting Precision, Recall, F1, FPR, FNR, and Mann-Whitney ROC-AUC.</li>
-              <li><strong>Resource Optimization:</strong> Lazy model loading/unloading fits comfortably inside 8 GB host RAM on CPU.</li>
+              <li><strong>Wavelet + DCT Carrier:</strong> Isolates <code>Y</code> channel in <code>YCrCb</code>, computes 1-level <strong>2D Haar DWT</strong> (<code>LL1</code>), partitions into <code>4&times;4</code> orthonormal <strong>2D DCT</strong> blocks, and adapts modulation depth via <strong>SVD dominant singular value <i>s</i><sub>0</sub></strong> of the <code>3&times;3</code> AC submatrix.</li>
+              <li><strong>Error Correction Framing:</strong> <code>80-bit</code> header (<code>"I4"|len|reps</code> + 6-byte <code>RSCodec</code>) + up to <code>5x</code> tile repetition (<code>RSCodec(10)</code> parity) + <code>CRC-16/CCITT-FALSE</code> (<code>0x1021</code>) + 4-pass closed-loop verify-on-encode.</li>
+              <li><strong>Honest Empirical Boundaries:</strong> Survives lossless PNG, JPEG <code>Q90</code>/<code>Q75</code>, <code>85%</code> resize/restore, and <code>38%</code> bottom erasure while honestly reporting non-recovery under unaligned <code>90</code>-degree rotation.</li>
             </ul>
           </article>
           <article class="card">
-            <h3>Watermarking, AI Cloak &amp; Forensics</h3>
+            <h3>Multi-Signal Similarity, Cloaking &amp; Forensics</h3>
             <ul>
-              <li><strong>Watermarking:</strong> <code>DWT-DCT-SVD v4</code> &amp; <code>DCT-HVS v3</code> with Reed-Solomon ECC, spatial tiling (up to 5x), legacy v1/v2 decoding, and both legacy `_crc16()` + standard <code>crc16_ccitt()</code>.</li>
-              <li><strong>Verified Attack Matrix:</strong> Recovers unmodified PNG, JPEG Q90/Q75, 85% downscale/restore, and 38% bottom crop; transparently reports non-recovery on unaligned 90-degree rotation.</li>
-              <li><strong>Forensics &amp; Cloak:</strong> Localized ELA, aligned SSIM deltas, Laplacian noise maps, ORB copy-move clustering, ReportLab PDFs, and HVS-masked PGD cloaking.</li>
+              <li><strong>Visual Retrieval:</strong> <i>D</i><sub>4</sub> dihedral <code>8</code>-orientation hashing (<code>pHash/dHash/wHash</code>), <strong>6-region EfficientNet-B0</strong> <code>[6, 6]</code> matrix, <strong>2-region CLIP ViT-B/32</strong> (<code>512-D</code> <code>visual_projection</code>) <code>[2, 2]</code> matrix, <strong>RootSIFT</strong> (<i>L</i><sub>1</sub> &rarr; &radic; &rarr; <i>L</i><sub>2</sub>) + Lowe <code>0.75</code> + <strong><code>USAC_MAGSAC</code></strong>, and <code>HSV</code> Bhattacharyya distance.</li>
+              <li><strong>Calibrated Evaluation:</strong> Computes Precision, Recall, F1, FPR, FNR, exact <strong>Mann-Whitney <i>U</i> ROC-AUC</strong>, and threshold calibration sweeps (<code>55..85</code>) across <code>synthetic_v1</code> (<code>8</code> pairs) and <code>realistic_v2</code> (<code>15</code> pairs).</li>
+              <li><strong>Cloak &amp; Forensics:</strong> <i>L</i><sub>&infin;</sub> Sobel-masked PGD cloaking, <code>8&times;8</code> MAD z-score <strong>ELA (<code>Q=90</code>)</strong>, aligned SSIM tamper deltas, Laplacian noise variance, and <strong>ORB (<code>400</code> pts)</strong> copy-move shift clustering.</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="security" class="section">
+    <section id="merkle-sim" class="section">
       <div class="container">
-        <h2>Security &amp; Cryptographic Hardening</h2>
+        <h2>Interactive Canonical Merkle Proof Simulator (WebCrypto SHA-256)</h2>
+        <p class="section-sub">Runs live inside your browser using native `crypto.subtle.digest("SHA-256")` matching INTECHAIGHT's exact sorted-pair Merkle engine (`O(N)` build, `O(log2 N)` proof).</p>
+        <div class="sim-card">
+          <div class="sim-controls">
+            <label>Select Registered Asset Leaf:
+              <select id="sim-asset-select">
+                <option value="0">Asset #1 — Studio Master (canonical digest #1)</option>
+                <option value="1">Asset #2 — Protected Variant (canonical digest #2)</option>
+                <option value="2">Asset #3 — Watermarked Copy (canonical digest #3)</option>
+                <option value="3">Asset #4 — Archive Print (canonical digest #4)</option>
+              </select>
+            </label>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="sim-tamper-toggle" />
+              <span>Simulate 1-bit pixel/watermark tamper</span>
+            </label>
+          </div>
+          <div class="sim-grid" id="sim-output">
+            <div class="sim-box"><span>Canonical Leaf Digest</span><code id="sim-leaf">computing...</code></div>
+            <div class="sim-box"><span>Sorted-Pair Merkle Root</span><code id="sim-root">computing...</code></div>
+            <div class="sim-box"><span>O(log2 N) Inclusion Siblings</span><code id="sim-proof">computing...</code></div>
+            <div class="sim-box"><span>Cryptographic Verification</span><strong id="sim-verdict">computing...</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="section alt">
+      <div class="container">
+        <h2>Security &amp; Cryptographic Controls</h2>
         <div class="grid-3">
           <article class="card">
-            <h3>RBAC &amp; API Key Ceilings</h3>
-            <p>Strict role ranking prevents non-Owner <code>OWNER</code> escalation. Scoped <code>X-API-Key</code> tokens reject wildcards (<code>*</code>), enforce creator/configured <code>max_role</code> caps, and integrate safely with CORS.</p>
+            <h3>Strict RBAC &amp; API Key Bounds</h3>
+            <p>Non-`OWNER` roles cannot invite, promote, demote, or remove `OWNER`s. `X-API-Key` tokens disallow `*`, cap permissions at creator/configured `max_role`, and support CORS preflight cleanly.</p>
           </article>
           <article class="card">
-            <h3>Keyring &amp; Versioned Manifests</h3>
-            <p>Versioned <code>HmacKeyRing</code> fails closed in production while supporting key rotation; Ed25519 keys use <code>0o600</code> PKCS8 encryption; manifests bind via foreign key directly to exact asset versions.</p>
+            <h3>Keyring, Ed25519 &amp; Manifest Lock</h3>
+            <p>Versioned `HmacKeyRing` fails closed outside development; `Ed25519` keys store PKCS8 PEMs (`0o600`) on disk; `ProtectionManifest.asset_version_id` binds verification immutably per version.</p>
           </article>
           <article class="card">
-            <h3>SSRF &amp; Approval Gates</h3>
-            <p>Outbound HMAC-signed webhooks pin validated DNS IPs onto sockets, block private/loopback/metadata IP ranges, disable redirects, and gate takedown drafts behind human approval.</p>
+            <h3>TOCTOU-Free SSRF &amp; Human Gate</h3>
+            <p>Webhook dispatch validates DNS IPs, pins resolved non-private IPs onto the TCP/TLS socket (`_PinnedHTTPSConnection`), disables redirects, signs envelopes, and gates takedowns behind approval.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="verification" class="section alt">
+    <section id="verification" class="section">
       <div class="container">
         <h2>Verified Engineering Test Matrix</h2>
         <div class="table-wrap">
@@ -216,16 +243,17 @@
               <tr><th>Check / Environment</th><th>Scope Verified</th><th>Observed Result</th></tr>
             </thead>
             <tbody>
-              <tr><td>Python Unit &amp; Regression Suite</td><td>72 tests (Auth, RBAC, Watermarking, Forensics, Similarity, Rights, Monitoring, Webhooks, Blockchain)</td><td><strong>72 / 72 Passing</strong> (0 fail, 0 skip)</td></tr>
-              <tr><td>Static Code Analysis (Ruff)</td><td>Syntax, undefined/unused symbols, exception chaining &amp; bugbear checks</td><td><strong>All checks passed</strong></td></tr>
-              <tr><td>Frontend TypeScript &amp; Vitest</td><td>Strict compiler check, React component workflow tests &amp; Vite production bundle</td><td><strong>tsc exit 0 &middot; 7 / 7 Vitest Passing</strong></td></tr>
-              <tr><td>PostgreSQL 18 Live Cluster</td><td>Backup dump, 103-table <code>0001..0004</code> upgrade/downgrade, <code>alembic check</code>, <code>SKIP LOCKED</code></td><td><strong>0 schema drift &middot; 12 / 12 unique worker claims</strong></td></tr>
-              <tr><td>Headless Chrome E2E (Playwright)</td><td>Registration, PNG vault upload, Blockchain, Org, Developer &amp; Discovery live navigation</td><td><strong>0 unexpected console/page errors</strong></td></tr>
+              <tr><td>Python Regression Suite</td><td>72 tests (Auth, RBAC, Watermarking, Forensics, Similarity, Rights, Monitoring, Webhooks, Merkle)</td><td><strong>72 / 72 Passing</strong> (`0` fail, `0` skip)</td></tr>
+              <tr><td>Static Code Verification</td><td>Meta **Pyrefly**, **Ruff**, and React **TypeScript** (`tsc -b --noEmit`)</td><td><strong>`0` Pyrefly &middot; `0` Ruff &middot; `0` TS errors</strong></td></tr>
+              <tr><td>Frontend Vitest &amp; Build</td><td>React Testing Library component specs + Vite production bundle</td><td><strong>7 / 7 Vitest Passing</strong> &middot; Clean `dist/`</td></tr>
+              <tr><td>PostgreSQL 18 Live Cluster</td><td>Backup dump, `0001..0004` upgrade/downgrade, `alembic check`, 4-worker `FOR UPDATE SKIP LOCKED`</td><td><strong>0 schema drift &middot; 12 / 12 unique worker claims</strong></td></tr>
+              <tr><td>Headless Chrome E2E</td><td>Playwright against live Uvicorn + compiled bundle + live GitHub Pages</td><td><strong>0 unexpected console/page/HTTP errors</strong></td></tr>
             </tbody>
           </table>
         </div>
         <div class="doc-links">
           <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase/blob/main/docs/ARCHITECTURE_OVERVIEW.md" target="_blank" rel="noopener noreferrer">Architecture Overview</a>
+          <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase/blob/main/docs/ALGORITHMS_AND_INVARIANTS.md" target="_blank" rel="noopener noreferrer">Algorithms &amp; Math Spec</a>
           <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase/blob/main/docs/SECURITY_DESIGN.md" target="_blank" rel="noopener noreferrer">Security Design</a>
           <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase/blob/main/docs/VERIFICATION_REPORT.md" target="_blank" rel="noopener noreferrer">Verification Report</a>
           <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase" target="_blank" rel="noopener noreferrer">Showcase Repository</a>
@@ -233,10 +261,10 @@
       </div>
     </section>
 
-    <section id="demo" class="section">
+    <section id="demo" class="section alt">
       <div class="container">
         <h2>Recorded Product Walkthrough</h2>
-        <p class="section-sub">Captured end-to-end on local Windows hardware using synthetic demo workspace fixtures (zero personal paths or secrets).</p>
+        <p class="section-sub">Captured locally using synthetic demo workspace fixtures (zero personal paths or secrets).</p>
         <div class="video-frame">
           <video controls preload="metadata" playsinline poster="assets/screens/02_overview.png">
             <source src="assets/demo.mp4" type="video/mp4" />
@@ -257,8 +285,8 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>INTECHAIGHT V2 &mdash; Engineered by Iniyavan K (CreatorCause)</span>
-      <span>Public Engineering Portfolio &middot; Full Source Held Privately</span>
+      <span>INTECHAIGHT V2 &mdash; Iniyavan K (CreatorCause)</span>
+      <span><a href="https://github.com/CreatorCause" target="_blank" rel="noopener noreferrer">GitHub Profile</a> &middot; Private Source Vault Protected</span>
     </div>
   </footer>
   <script src="app.js"></script>
