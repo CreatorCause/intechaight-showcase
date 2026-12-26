@@ -1,8 +1,12 @@
-# INTECHAIGHT V2 — Security Architecture & Controls
+# INTECHAIGHT V2 — Security Design, STRIDE Controls &amp; Remediated Findings
 
-1. **Hierarchical Tenant RBAC &amp; Privilege Boundaries:** Multi-organization isolation partitions every table by `organization_id`. Non-`OWNER` actors (`ADMIN`, `EDITOR`, `ANALYST`, `INVESTIGATOR`, `VIEWER`) are strictly blocked from inviting, promoting, demoting, or removing `OWNER` accounts.
-2. **Least-Privilege `X-API-Key` Scoping:** Wildcard `*` scopes are rejected at issuance; every key stores `created_by_user_id` and `max_role` (never exceeding the issuer's active organization role) and enforces explicit CORS preflight compatibility.
-3. **Versioned `HmacKeyRing` &amp; `Ed25519` Isolation:** `HmacKeyRing` fails closed outside development when secrets are unconfigured while preserving rotated `hmac_key_id` verification. Asymmetric `Ed25519` PKCS8 keys live strictly on disk (`0o600`, optional `key_encryption_secret`), never inside SQL tables.
-4. **Manifest-to-Version Binding:** `ProtectionManifest.asset_version_id` foreign key guarantees each manifest validates strictly against the exact PNG `AssetVersion` bytes created with it.
-5. **TOCTOU-Free Webhook SSRF Defense:** `_resolve_pinned_ips()` &amp; `_PinnedHTTPSConnection` validate DNS resolutions before opening a socket to the pinned non-private IP directly with TLS SNI verification, disallow HTTP 3xx redirects, bound response reads, and sign webhook envelopes (`X-Intechaight-Signature: t=...,v1=...`).
-6. **Human-Gated Consequential Actions:** Automated agents require explicit human approval before executing `open_investigation` or `draft_takedown` mutations.
+## 1. STRIDE Threat Control Summary
+
+| Threat Category | Attack Surface | Implemented Defense | Defect Reference |
+| :--- | :--- | :--- | :--- |
+| **Elevation of Privilege** | Admin promoting self/others to `OWNER` or issuing `*` API keys | Strictly gated `OWNER` invite/promotion/demotion/removal via `role_rank`; rejected `*` scopes and pinned `ApiKey.max_role <= creator_role` | `DEF-001`, `DEF-002` |
+| **Spoofing / Forgery** | Hardcoded HMAC secret or reset token returned in default dev mode | Removed hardcoded fallback secrets via fail-closed versioned `HmacKeyRing`; defaulted `INTECHAIGHT_ENV="production"` &amp; gated dev reset token | `DEF-003`, `DEF-004` |
+| **Information Disclosure** | Cleartext DB credentials, unencrypted `Ed25519` PEMs, path traversal | Removed tracked fallback DB strings; added PKCS8 encryption + `0o600` chmod outside SQL rows; UUID storage keys &amp; magic-byte caps (`20 MB`/`40 MP`) | `DEF-005` |
+| **SSRF / DNS Rebinding** | Webhook URL pointing to private IP via TOCTOU DNS switch or 3xx redirect | `_PinnedHTTPSConnection` pins validated non-private IP directly onto socket with SNI check, disables 3xx redirects, signs payloads | `DEF-006` |
+| **Tampering / Version Skew** | Manifest verified against newest asset version instead of bound source version | Foreign-key bound `ProtectionManifest.asset_version_id` (`0003_phase2_integrity.py`) and matched derived downloads via byte signature | `DEF-009`, `DEF-010` |
+| **Repudiation / Unattended Actions** | Autonomous agents triggering external takedowns or opening cases silently | Enforced `FORBIDDEN_AUTONOMOUS_OPERATIONS` blocklist &amp; mandatory human approval (`WAITING_FOR_APPROVAL`) before downstream mutation | `DEF-015` |

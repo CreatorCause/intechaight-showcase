@@ -19,8 +19,9 @@
       </a>
       <nav class="nav" aria-label="Primary Navigation">
         <a href="#gallery">UI Gallery</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#algorithms">Algorithms &amp; Math</a>
+        <a href="#architecture">Architecture &amp; ADRs</a>
+        <a href="#specs">Modules, NFRs &amp; Stack</a>
+        <a href="#algorithms">Algorithms</a>
         <a href="#merkle-sim">Merkle Simulator</a>
         <a href="#security">Security</a>
         <a href="#verification">Verification</a>
@@ -34,19 +35,19 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="pill">Project 1 &middot; Modular Monolith &middot; Applied CV &middot; Cryptography &middot; PostgreSQL 18</div>
+          <div class="pill">Project 1 &middot; Modular Monolith &middot; Applied CV &middot; Cryptography &middot; PostgreSQL 18.7</div>
           <h1>Protect, Verify &amp; Investigate Visual Assets with Deterministic Provenance</h1>
           <p class="lead">
-            A local-first engineering platform running completely on commodity CPU hardware (8 GB RAM,
-            $0/mo mandatory paid APIs), combining <strong>2D Haar DWT-DCT-SVD</strong> watermarking with
-            <strong>GF(2&sup8;) Reed-Solomon ECC</strong>, <strong>CLIP ViT-B/32 + EfficientNet-B0 + RootSIFT/USAC_MAGSAC</strong>
+            A local-first platform engineered for commodity CPU hardware (Intel i5, 8 GB RAM,
+            $0/mo mandatory paid APIs), combining <strong>2D Haar DWT-DCT-SVD v4</strong> watermarking with
+            <strong>GF(2&sup8;) Reed-Solomon ECC</strong>, <strong>CLIP ViT-B/32 (512-D) + EfficientNet-B0 + RootSIFT/USAC_MAGSAC</strong>
             similarity, <strong>L&infin; HVS-PGD</strong> cloaking, <strong>Ed25519 / HmacKeyRing</strong>, and
-            <strong>SHA-256 Merkle</strong> provenance.
+            <strong>SHA-256 Merkle</strong> provenance across <strong>103 PostgreSQL tables</strong>.
           </p>
           <div class="hero-actions">
             <a class="btn-primary" href="#merkle-sim">Try Merkle Proof Simulator</a>
+            <a class="btn-outline" href="#specs">Inspect Modules &amp; Stack BOM</a>
             <a class="btn-outline" href="#demo">Watch Full Walkthrough</a>
-            <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase" target="_blank" rel="noopener noreferrer">View Technical README</a>
           </div>
           <div class="workflow-bar" role="region" aria-label="Customer lifecycle workflows">
             <span>PROTECT</span> &rarr; <span>DISCOVER</span> &rarr; <span>VERIFY</span> &rarr;
@@ -56,22 +57,22 @@
         <div class="hero-preview">
           <button class="preview-frame" data-lightbox="assets/screens/02_overview.png" data-caption="Workspace Overview — Real-Time Telemetry, Asset Vault Counts, Worker Queue &amp; ZKsync Adapter Introspection">
             <img src="assets/screens/02_overview.png" alt="INTECHAIGHT V2 Workspace Overview Dashboard" />
-            <span class="preview-tag">Click to inspect full resolution &middot; 21 Composite Views</span>
+            <span class="preview-tag">Click to inspect full resolution &middot; 21 Composite SPA Views</span>
           </button>
         </div>
       </div>
 
       <div class="container">
         <div class="stats-grid">
-          <div class="stat-card"><strong>207 Ops</strong><span>162 FastAPI Paths / 16 Services</span></div>
-          <div class="stat-card"><strong>103 Tables</strong><span>PostgreSQL 18 (Alembic 0001&ndash;0004)</span></div>
-          <div class="stat-card"><strong>72 / 72</strong><span>Python Regression Suite Passing</span></div>
-          <div class="stat-card"><strong>0 Errors</strong><span>Pyrefly &middot; Ruff &middot; TypeScript Strict</span></div>
-          <div class="stat-card"><strong>$0 / mo</strong><span>Mandatory Cloud / Paid API Cost</span></div>
+          <div class="stat-card"><strong>207 Ops</strong><span>162 FastAPI Paths / 18 Routers</span></div>
+          <div class="stat-card"><strong>103 Tables</strong><span>PostgreSQL 18.7 (Alembic 0001&ndash;0004)</span></div>
+          <div class="stat-card"><strong>72 / 72</strong><span>Python Suite + 7/7 Vitest Passing</span></div>
+          <div class="stat-card"><strong>0 Errors</strong><span>Pyrefly &middot; Ruff &middot; TypeScript 5.9</span></div>
+          <div class="stat-card"><strong>$0 / mo</strong><span>8 GB RAM CPU &middot; Zero Paid APIs</span></div>
         </div>
         <p class="privacy-note">
-          <strong>IP Protection Notice:</strong> Complete backend, ML, and Solidity source code resides in a <strong>Private</strong> repository.
-          This showcase presents formal system architecture, cryptographic invariants, live WebCrypto verification, UI previews, and a full local walkthrough video.
+          <strong>IP Protection Notice:</strong> Full source code resides in a <strong>Private</strong> repository.
+          This public portfolio provides formal requirements specs, module boundaries, ADRs, algorithmic notes, live WebCrypto verification, UI captures, and the full walkthrough recording.
         </p>
       </div>
     </section>
@@ -79,7 +80,7 @@
     <section id="gallery" class="section alt">
       <div class="container">
         <h2>Product Interface Gallery</h2>
-        <p class="section-sub">Captured from the live React 18 + Vite application backed by FastAPI and PostgreSQL. Click any screen to enlarge.</p>
+        <p class="section-sub">Captured from the live React 18.3 + Vite 5.4 application backed by FastAPI and PostgreSQL 18.7. Click any screen to enlarge.</p>
         <div class="gallery-grid">
           <button class="shot-card" data-lightbox="assets/screens/01_landing.png" data-caption="Landing &amp; Token-Scoped Public Evidence Verification Entry">
             <img src="assets/screens/01_landing.png" alt="Platform Landing Screen" loading="lazy" />
@@ -111,26 +112,27 @@
 
     <section id="architecture" class="section">
       <div class="container">
-        <h2>Systems Architecture &amp; Concurrency</h2>
-        <p class="section-sub">Engineered as a deterministic modular monolith with explicit transactional and cryptographic boundaries.</p>
+        <h2>Systems Architecture, Concurrency &amp; Decision Records</h2>
+        <p class="section-sub">Engineered as a deterministic modular monolith with explicit transactional, cryptographic, and hardware-budget boundaries.</p>
         <div class="tabs" role="tablist">
           <button class="tab active" data-tab="stack">Modular Monolith Tiers</button>
           <button class="tab" data-tab="worker">Worker SKIP LOCKED &amp; Identity Graph</button>
           <button class="tab" data-tab="epistemic">Epistemic Signal Separation</button>
+          <button class="tab" data-tab="adr">Architecture Decisions (ADR-001..006)</button>
         </div>
         <div class="tab-panel active" id="panel-stack">
           <div class="grid-3">
             <article class="card">
-              <h3>React 18 + TypeScript SPA</h3>
-              <p>21 typed views built with Vite, Tailwind CSS, TanStack Query, React Hook Form + Zod validation, cookie+CSRF auth flows, and role-aware controls.</p>
+              <h3>React 18.3 + TypeScript 5.9 SPA</h3>
+              <p>21 typed route views built with Vite 5.4, Tailwind CSS 3.4, TanStack Query 5, React Hook Form + Zod validation, cookie+CSRF auth flows, and role-aware UI controls.</p>
             </article>
             <article class="card">
-              <h3>FastAPI Service Core</h3>
-              <p>207 OpenAPI endpoints across 16 isolated service modules (Identity, Assets, Protection, Intelligence, Forensics, Rights, Discovery, Agents, Evidence, Developer Webhooks).</p>
+              <h3>FastAPI 0.162 Service Core</h3>
+              <p>207 OpenAPI operations across 162 paths and 18 router modules delegating to 16 domain services, 3 repositories, 7 core CV/crypto kernels, and 7 scoped deterministic agents.</p>
             </article>
             <article class="card">
-              <h3>PostgreSQL 18 + KeyStore</h3>
-              <p>103 tables via 4 reversible Alembic migrations (<code>0001..0004</code>); PKCS8 Ed25519 keys &amp; versioned <code>HmacKeyRing</code> files reside strictly outside SQL rows.</p>
+              <h3>PostgreSQL 18.7 + KeyStore</h3>
+              <p>103 tables via 4 reversible Alembic migrations (<code>0001..0004</code>); PKCS8 Ed25519 keys (<code>0o600</code>) and versioned <code>HmacKeyRing</code> secrets reside strictly outside SQL rows.</p>
             </article>
           </div>
         </div>
@@ -138,11 +140,11 @@
           <div class="grid-2">
             <article class="card">
               <h3>Atomic Lease Worker (<code>FOR UPDATE SKIP LOCKED</code>)</h3>
-              <p>Single-concurrency background worker claims queued jobs via PostgreSQL row-level skip locks, preventing duplicate execution across concurrent workers (verified <code>12/12</code> disjoint claims across 4 threads), enforcing idempotency keys, and running scheduled monitoring + TX reconciliation ticks.</p>
+              <p>Single-concurrency (<code>worker_concurrency=1</code>) runner claims runnable rows via PostgreSQL skip locks, avoiding duplicate execution across parallel workers (verified <code>12/12</code> disjoint claims across 4 threads), enforcing idempotency keys, and executing monitoring + TX reconciliation ticks.</p>
             </article>
             <article class="card">
               <h3>Persisted Asset Identity Graph</h3>
-              <p>Captures explicit typed edges across originals, protected copies, watermarked versions, similarity matches, rights claims, licenses (enforcing expiry &amp; exclusivity windows), investigations, and signed evidence packages.</p>
+              <p>Captures explicit typed edges across originals, protected versions, watermarked copies, similarity comparisons, ownership claims, time-windowed exclusive licenses, investigations, and signed evidence packages.</p>
             </article>
           </div>
         </div>
@@ -150,18 +152,117 @@
           <div class="grid-2">
             <article class="card">
               <h3>Strict Separation of Evidence Domains</h3>
-              <p>Cryptographic hashes (<code>SHA-256</code>/<code>Keccak-256</code>), watermark extraction (<code>RS + CRC</code>), visual similarity heuristics (<code>CLIP/EffNet/RootSIFT</code>), blockchain anchors (<code>v1 ABI / Merkle</code>), and legal ownership claims are never collapsed into one misleading ownership percentage.</p>
+              <p>Cryptographic hashes (<code>SHA-256</code>/<code>Keccak-256</code>), watermark recovery (<code>RS + CRC</code>), visual similarity scores (<code>CLIP</code>/<code>EffNet</code>/<code>RootSIFT</code>), blockchain anchors (<code>v1 ABI / Merkle</code>), and legal rights documentation are persisted and surfaced independently.</p>
             </article>
             <article class="card">
               <h3>ABI Capability Gating</h3>
-              <p><code>/api/v1/blockchain/capabilities</code> inspects compiled ABI artifacts vs. <code>.sol</code> source so uncompiled v2 Solidity functions are honestly disclosed and gated rather than brokenly advertised.</p>
+              <p><code>/api/v1/blockchain/capabilities</code> inspects compiled ABI artifacts vs. <code>.sol</code> source dynamically so uncompiled v2 Solidity batch/transfer functions are disclosed and gated cleanly.</p>
+            </article>
+          </div>
+        </div>
+        <div class="tab-panel" id="panel-adr">
+          <div class="grid-3">
+            <article class="card">
+              <h3>ADR-001 &amp; ADR-002: Monolith + SKIP LOCKED</h3>
+              <p>Eliminates distributed HTTP/Redis/Celery RAM overhead on an 8 GB RAM host while retaining transactional enqueue-with-audit atomicity and zero-double-claim row leases.</p>
+            </article>
+            <article class="card">
+              <h3>ADR-003 &amp; ADR-004: Epistemic + Version Lock</h3>
+              <p>Separates probabilistic ML from crypto proofs; binds <code>ProtectionManifest.asset_version_id</code> and keeps PKCS8 <code>Ed25519</code> + rotated <code>HmacKeyRing</code> off SQL columns.</p>
+            </article>
+            <article class="card">
+              <h3>ADR-005 &amp; ADR-006: Merkle &amp; Socket Pinning</h3>
+              <p>Unifies single &amp; batch Merkle leaf hashing; pins resolved non-private IPs onto the TLS socket (<code>_PinnedHTTPSConnection</code>) with 3xx redirect suppression.</p>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="algorithms" class="section alt">
+    <section id="specs" class="section alt">
+      <div class="container">
+        <h2>Modules, Requirements Specification &amp; Pinned Stack BOM</h2>
+        <p class="section-sub">Complete inventory of INTECHAIGHT's backend modules, 103 relational tables, functional/non-functional contracts, and exact software versions.</p>
+        <div class="tabs" role="tablist">
+          <button class="spec-tab active" data-spec="modules">18 Routers &amp; 16 Services</button>
+          <button class="spec-tab" data-spec="database">103 PG Tables &amp; Migrations</button>
+          <button class="spec-tab" data-spec="requirements">Requirements (FR &amp; NFR)</button>
+          <button class="spec-tab" data-spec="bom">Software &amp; Packages BOM</button>
+        </div>
+        <div class="spec-panel active" id="spec-modules">
+          <div class="grid-3">
+            <article class="card">
+              <h3>API Routers &amp; Services (18 / 16)</h3>
+              <p><code>auth</code> (8), <code>organizations</code> (10), <code>assets</code> (18), <code>collections</code> (8), <code>protection</code> (8), <code>provenance</code> (9), <code>similarity</code> (4), <code>comparisons</code> (10), <code>evidence</code> (9), <code>blockchain</code> (12), <code>rights</code> (17), <code>discovery</code> (15), <code>investigations</code> (24), <code>notifications</code> (5), <code>agents</code> (14), <code>platform</code> (26), <code>jobs</code> (5), <code>administration</code> (4) + <code>/healthz</code> = <strong>207 ops</strong>.</p>
+            </article>
+            <article class="card">
+              <h3>Core Kernels &amp; 7 Deterministic Agents</h3>
+              <p><strong>Core:</strong> <code>watermark</code>, <code>plagiarism</code>, <code>protection</code>, <code>forensics</code>, <code>registry</code>, <code>pdf_report</code>, <code>blockchain</code>.<br /><strong>Agents:</strong> <code>asset_intelligence</code>, <code>similarity_investigation</code>, <code>forensics</code>, <code>provenance</code>, <code>monitoring</code>, <code>evidence</code>, <code>workflow</code> behind strict safety gates.</p>
+            </article>
+            <article class="card">
+              <h3>Frontend Views &amp; Ops (21 + 9)</h3>
+              <p>21 typed React views across Vault, Watermark/Protection Studios, Visual Search, Forensics, Rights, Discovery, Investigations, Provenance, Blockchain, Evidence &amp; Public Verify + legacy 6-tab Streamlit <code>app.py</code> + 9 PowerShell lifecycle scripts.</p>
+            </article>
+          </div>
+        </div>
+        <div class="spec-panel" id="spec-database">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ORM Module (<code>models/*.py</code>)</th><th>Tables</th><th>Core Relational Entities</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>identity.py</code></td><td><strong>12</strong></td><td><code>users</code>, <code>organizations</code>, <code>organization_members</code>, <code>roles</code>, <code>permissions</code>, <code>sessions</code>, <code>login_events</code>, <code>invitations</code>, <code>mfa_credentials</code></td></tr>
+                <tr><td><code>assets.py</code></td><td><strong>13</strong></td><td><code>assets</code>, <code>asset_identities</code>, <code>asset_versions</code>, <code>asset_collections</code>, <code>asset_relationships</code>, <code>asset_lineage_events</code>, <code>asset_fingerprints</code>, <code>image_embeddings</code></td></tr>
+                <tr><td><code>protection.py</code></td><td><strong>9</strong></td><td><code>watermark_profiles</code>, <code>watermark_records</code>, <code>watermark_extractions</code>, <code>signing_keys</code>, <code>protection_manifests</code>, <code>manifest_signatures</code>, <code>ai_protection_runs</code></td></tr>
+                <tr><td><code>intelligence.py</code></td><td><strong>11</strong></td><td><code>model_registry</code>, <code>model_evaluations</code>, <code>comparisons</code>, <code>similarity_results</code>, <code>region_matches</code>, <code>forensic_results</code>, <code>forensic_regions</code>, <code>analysis_feedback</code></td></tr>
+                <tr><td><code>rights_blockchain.py</code></td><td><strong>15</strong></td><td><code>rights_holders</code>, <code>ownership_claims</code>, <code>ownership_events</code>, <code>licenses</code>, <code>blockchain_transactions</code>, <code>merkle_batches</code>, <code>merkle_leaves</code>, <code>merkle_proofs</code></td></tr>
+                <tr><td><code>investigations.py</code></td><td><strong>23</strong></td><td><code>connectors</code>, <code>monitoring_jobs</code>, <code>monitoring_matches</code>, <code>investigations</code>, <code>case_notes</code>, <code>approvals</code>, <code>takedown_requests</code>, <code>evidence_packages</code>, <code>evidence_signatures</code></td></tr>
+                <tr><td><code>platform.py</code></td><td><strong>20</strong></td><td><code>analysis_jobs</code>, <code>job_attempts</code>, <code>notifications</code>, <code>audit_events</code>, <code>api_keys</code>, <code>webhooks</code>, <code>webhook_deliveries</code>, <code>automation_workflows</code>, <code>data_exports</code>, <code>retention_policies</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="spec-panel" id="spec-requirements">
+          <div class="grid-2">
+            <article class="card">
+              <h3>Functional Contracts (FR-01 .. FR-12)</h3>
+              <ul>
+                <li><strong>Protect &amp; Sign:</strong> Dual hashing, immutable originals, legal holds, DWT-DCT-SVD / DCT-HVS watermarks, HVS-PGD cloaking, Ed25519 + HmacKeyRing manifests, and Chain 300 capabilities.</li>
+                <li><strong>Discover &amp; Investigate:</strong> Scheduled UTC monitoring ticks, license expiry &amp; exclusivity enforcement, case timelines, and human-approved agent execution.</li>
+                <li><strong>Verify &amp; Preserve:</strong> ReportLab PDF + dual-signed JSON evidence bundles and token-scoped public verification.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Hardware, Cost &amp; Security NFRs</h3>
+              <ul>
+                <li><strong>$0/mo Paid APIs:</strong> Zero paid LLMs, vector SaaS, or cloud buckets (Category A/B/C enforced); works offline via <code>HF_HUB_OFFLINE=1</code>.</li>
+                <li><strong>Intel i5 / 8 GB RAM:</strong> Single-concurrency worker (<code>worker_concurrency=1</code>), lazy <code>ModelManager</code>, and <code>20 MB / 40 MP</code> bomb caps.</li>
+                <li><strong>Hardened Security:</strong> Argon2id, HttpOnly CSRF, strict <code>OWNER</code> RBAC, role-capped API keys, UUID storage paths, reversible Alembic <code>0001..0004</code>.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+        <div class="spec-panel" id="spec-bom">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Tier / Runtime</th><th>Exact Pinned Software &amp; Packages</th><th>Category</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Backend &amp; Security</strong></td><td>Python <code>3.10.9</code> &middot; FastAPI <code>0.162.5</code> &middot; Uvicorn <code>0.54.0</code> &middot; Pydantic <code>2.14.4</code> &middot; SQLAlchemy <code>2.0.59</code> &middot; Alembic <code>1.20.1</code> &middot; psycopg <code>3.3.10</code> &middot; argon2-cffi <code>25.1.0</code> &middot; cryptography <code>51.0.1</code></td><td>Cat. A (Local OSS)</td></tr>
+                <tr><td><strong>AI, CV &amp; Watermark</strong></td><td>PyTorch <code>2.11.0</code> &middot; torchvision <code>0.26.0</code> &middot; Transformers <code>5.5.0</code> &middot; OpenCV <code>4.13.0.92</code> &middot; NumPy <code>2.2.6</code> &middot; SciPy <code>1.15.3</code> &middot; PyWavelets <code>1.8.0</code> &middot; reedsolo <code>1.7.0</code> &middot; ImageHash <code>4.3.2</code> &middot; Pillow <code>12.2.0</code> &middot; ReportLab <code>4.4.10</code></td><td>Cat. A (CPU Local)</td></tr>
+                <tr><td><strong>Frontend SPA</strong></td><td>React <code>18.3.1</code> &middot; TypeScript <code>5.9.3</code> &middot; Vite <code>5.4.21</code> &middot; Tailwind CSS <code>3.4.19</code> &middot; React Router <code>6.30.6</code> &middot; TanStack Query <code>5.108.8</code> &middot; React Hook Form <code>7.93.0</code> &middot; Zod <code>3.25.76</code> &middot; Lucide <code>0.468.0</code> &middot; Sonner <code>1.7.4</code></td><td>Cat. A (MIT)</td></tr>
+                <tr><td><strong>Database &amp; Chain</strong></td><td>PostgreSQL <code>18.7</code> (native cluster + <code>pg_dump</code>) &middot; Solidity <code>^0.8.20</code> &middot; <code>@matterlabs/hardhat-zksync ^1.6.2</code> &middot; <code>ethers ^6.16.0</code> &middot; <code>zksync-ethers ^6.21.0</code></td><td>Cat. A / Cat. B (Sepolia)</td></tr>
+                <tr><td><strong>QA, Lint &amp; Legacy UI</strong></td><td><code>pytest 9.2.0</code> &middot; <code>Ruff 0.17.8</code> &middot; Meta <code>Pyrefly</code> &middot; <code>Vitest 2.1.9</code> &middot; Playwright Chromium &middot; Streamlit <code>1.56.0</code> (preserved 6-tab console)</td><td>Cat. A (Local QA)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="algorithms" class="section">
       <div class="container">
         <h2>Algorithms, Signal Processing &amp; ML Pipelines</h2>
         <div class="grid-2">
@@ -185,7 +286,7 @@
       </div>
     </section>
 
-    <section id="merkle-sim" class="section">
+    <section id="merkle-sim" class="section alt">
       <div class="container">
         <h2>Interactive Canonical Merkle Proof Simulator (WebCrypto SHA-256)</h2>
         <p class="section-sub">Runs live inside your browser using native <code>crypto.subtle.digest("SHA-256")</code> matching INTECHAIGHT's exact sorted-pair Merkle engine (<code>O(N)</code> build, <code>O(log2 N)</code> proof).</p>
@@ -214,7 +315,7 @@
       </div>
     </section>
 
-    <section id="security" class="section alt">
+    <section id="security" class="section">
       <div class="container">
         <h2>Security &amp; Cryptographic Controls</h2>
         <div class="grid-3">
@@ -234,7 +335,7 @@
       </div>
     </section>
 
-    <section id="verification" class="section">
+    <section id="verification" class="section alt">
       <div class="container">
         <h2>Verified Engineering Test Matrix</h2>
         <div class="table-wrap">
@@ -245,50 +346,52 @@
             <tbody>
               <tr><td>Python Regression Suite</td><td>72 tests (Auth, RBAC, Watermarking, Forensics, Similarity, Rights, Monitoring, Webhooks, Merkle)</td><td><strong>72 / 72 Passing</strong> (<code>0</code> fail, <code>0</code> skip)</td></tr>
               <tr><td>Static Code Verification</td><td>Meta <strong>Pyrefly</strong>, <strong>Ruff</strong>, and React <strong>TypeScript</strong> (<code>tsc -b --noEmit</code>)</td><td><strong><code>0</code> Pyrefly &middot; <code>0</code> Ruff &middot; <code>0</code> TS errors</strong></td></tr>
-              <tr><td>Frontend Vitest &amp; Build</td><td>React Testing Library component specs + Vite production bundle</td><td><strong>7 / 7 Vitest Passing</strong> &middot; Clean <code>dist/</code></td></tr>
-              <tr><td>PostgreSQL 18 Live Cluster</td><td>Backup dump, <code>0001..0004</code> upgrade/downgrade, <code>alembic check</code>, 4-worker <code>FOR UPDATE SKIP LOCKED</code></td><td><strong>0 schema drift &middot; 12 / 12 unique worker claims</strong></td></tr>
+              <tr><td>Frontend Vitest &amp; Build</td><td>React Testing Library component specs + Vite 5.4 production bundle</td><td><strong>7 / 7 Vitest Passing</strong> &middot; Clean <code>dist/</code></td></tr>
+              <tr><td>PostgreSQL 18.7 Live Cluster</td><td>Backup dump, <code>0001..0004</code> upgrade/downgrade, <code>alembic check</code>, 4-worker <code>FOR UPDATE SKIP LOCKED</code></td><td><strong>0 schema drift &middot; 12 / 12 unique worker claims</strong></td></tr>
               <tr><td>Headless Chrome E2E</td><td>Playwright against live Uvicorn + compiled bundle + live GitHub Pages</td><td><strong>0 unexpected console/page/HTTP errors</strong></td></tr>
             </tbody>
           </table>
         </div>
         <div class="doc-links">
+          <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase/blob/main/docs/REQUIREMENTS_AND_STACK.md" target="_blank" rel="noopener noreferrer">Requirements &amp; Stack BOM</a>
+          <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase/blob/main/docs/ADR_SYSTEM_DESIGN.md" target="_blank" rel="noopener noreferrer">ADRs (001&ndash;006)</a>
           <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase/blob/main/docs/ARCHITECTURE_OVERVIEW.md" target="_blank" rel="noopener noreferrer">Architecture Overview</a>
-          <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase/blob/main/docs/ALGORITHMS_AND_INVARIANTS.md" target="_blank" rel="noopener noreferrer">Algorithms &amp; Math Spec</a>
+          <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase/blob/main/docs/ALGORITHMS_AND_INVARIANTS.md" target="_blank" rel="noopener noreferrer">Algorithms &amp; Math</a>
           <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase/blob/main/docs/SECURITY_DESIGN.md" target="_blank" rel="noopener noreferrer">Security Design</a>
           <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase/blob/main/docs/VERIFICATION_REPORT.md" target="_blank" rel="noopener noreferrer">Verification Report</a>
-          <a class="btn-outline" href="https://github.com/CreatorCause/intechaight-showcase" target="_blank" rel="noopener noreferrer">Showcase Repository</a>
         </div>
       </div>
     </section>
 
-    <section id="demo" class="section alt">
+    <section id="demo" class="section">
       <div class="container">
-        <h2>Recorded Product Walkthrough</h2>
-        <p class="section-sub">Captured locally using synthetic demo workspace fixtures (zero personal paths or secrets).</p>
+        <h2>End-to-End Platform Walkthrough</h2>
+        <p class="section-sub">Local end-to-end execution across asset registration, watermarking, Ed25519 provenance, forensics, and verification workflows.</p>
         <div class="video-frame">
-          <video controls preload="metadata" playsinline poster="assets/screens/02_overview.png">
+          <video controls preload="metadata" poster="assets/screens/02_overview.png">
             <source src="assets/demo.mp4" type="video/mp4" />
-            Your browser does not support embedded MP4 playback.
+            Your browser does not support HTML5 video. Download <a href="assets/demo.mp4">the demo video</a>.
           </video>
         </div>
       </div>
     </section>
   </main>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>INTECHAIGHT V2 &middot; Built by Iniyavan K (<code>CreatorCause</code>)</span>
+      <span>GitHub: <a href="https://github.com/CreatorCause/intechaight-showcase" target="_blank" rel="noopener noreferrer">CreatorCause/intechaight-showcase</a></span>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Image Preview">
     <div class="lightbox-inner">
-      <button class="lightbox-close" id="lightbox-close" aria-label="Close image preview">&times;</button>
+      <button id="lightbox-close" class="lightbox-close" aria-label="Close Preview">&times;</button>
       <img id="lightbox-img" src="" alt="" />
       <p id="lightbox-caption"></p>
     </div>
   </div>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>INTECHAIGHT V2 &mdash; Iniyavan K (CreatorCause)</span>
-      <span><a href="https://github.com/CreatorCause" target="_blank" rel="noopener noreferrer">GitHub Profile</a> &middot; Private Source Vault Protected</span>
-    </div>
-  </footer>
   <script src="app.js"></script>
 </body>
 </html>

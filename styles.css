@@ -206,3 +206,12 @@ video { width: 100%; display: block; max-height: 600px; }
 .sim-ok { color: #34d399; }
 .sim-bad { color: #f87171; }
 .footer a { color: #93c5fd; text-decoration: none; }
+/* SPEC_TAB_STYLES */
+
+.spec-tab {
+  background: var(--card); color: var(--muted); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.5rem 1rem; font-weight: 600; cursor: pointer;
+}
+.spec-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.spec-panel { display: none; }
+.spec-panel.active { display: block; }

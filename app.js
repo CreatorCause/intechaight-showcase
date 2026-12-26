@@ -1,16 +1,20 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const tabs = document.querySelectorAll(".tab[data-tab]");
-  const panels = document.querySelectorAll(".tab-panel");
-  tabs.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-tab");
-      tabs.forEach((t) => t.classList.remove("active"));
-      panels.forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      const activePanel = document.getElementById(`panel-${target}`);
-      if (activePanel) activePanel.classList.add("active");
+  const bindTabs = (tabSel, attr, panelPrefix, panelSel) => {
+    const tabs = document.querySelectorAll(tabSel);
+    const panels = document.querySelectorAll(panelSel);
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute(attr);
+        tabs.forEach((t) => t.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const activePanel = document.getElementById(`${panelPrefix}${target}`);
+        if (activePanel) activePanel.classList.add("active");
+      });
     });
-  });
+  };
+  bindTabs(".tab[data-tab]", "data-tab", "panel-", ".tab-panel");
+  bindTabs(".spec-tab[data-spec]", "data-spec", "spec-", ".spec-panel");
 
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");

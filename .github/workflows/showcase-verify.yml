@@ -1,0 +1,86 @@
+name: Showcase Hygiene & Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout showcase repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify JS syntax
+        run: node --check app.js
+
+      - name: Verify DOM anchors, CSP hygiene, zero leaks, and documentation completeness
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const html = fs.readFileSync("index.html", "utf8");
+            const js = fs.readFileSync("app.js", "utf8");
+            const css = fs.readFileSync("styles.css", "utf8");
+
+            const requiredIds = [
+              "sim-asset-select", "sim-tamper-toggle", "sim-leaf", "sim-root",
+              "sim-proof", "sim-verdict", "lightbox", "lightbox-img",
+              "panel-stack", "panel-worker", "panel-epistemic", "panel-adr",
+              "spec-modules", "spec-database", "spec-requirements", "spec-bom"
+            ];
+            for (const id of requiredIds) {
+              if (!html.includes(`id="${id}"`)) throw new Error(`Missing required id: ${id}`);
+            }
+
+            const bodySegment = html.split("<body>")[1] || html;
+            if (bodySegment.includes("`")) {
+              throw new Error("Raw markdown backtick found inside index.html body");
+            }
+
+            for (const bad of ["inner" + "HTML", "ev" + "al("]) {
+              if (html.includes(bad) || js.includes(bad)) {
+                throw new Error(`Disallowed sink found: ${bad}`);
+              }
+            }
+
+            const filesToScan = ["README.md", "index.html", "app.js", "styles.css"]
+              .concat(fs.readdirSync("docs").map(f => path.join("docs", f)));
+            for (const f of filesToScan) {
+              const txt = fs.readFileSync(f, "utf8");
+              for (const leak of ["PRIVATE " + "KEY", "gmail." + "com", "D:" + "\\\\", "C:" + "\\\\Users"]) {
+                if (txt.includes(leak)) {
+                  throw new Error(`Disallowed local/secret marker in ${f}: ${leak}`);
+                }
+              }
+            }
+
+            const requiredDocs = [
+              "README.md",
+              "docs/REQUIREMENTS_AND_STACK.md",
+              "docs/ADR_SYSTEM_DESIGN.md",
+              "docs/ARCHITECTURE_OVERVIEW.md",
+              "docs/ALGORITHMS_AND_INVARIANTS.md",
+              "docs/SECURITY_DESIGN.md",
+              "docs/VERIFICATION_REPORT.md"
+            ];
+            for (const d of requiredDocs) {
+              if (!fs.existsSync(d) || fs.statSync(d).size < 500) {
+                throw new Error(`Doc missing or too small: ${d}`);
+              }
+            }
+            if (!fs.existsSync(path.join("assets", "demo.mp4"))) {
+              throw new Error("Walkthrough demo video missing");
+            }
+            if (css.length < 1000) {
+              throw new Error("Stylesheet unexpectedly small");
+            }
+            console.log("INTECHAIGHT Showcase Hygiene & Verification: OK");
+          '
