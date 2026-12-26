@@ -130,15 +130,15 @@
             </article>
             <article class="card">
               <h3>PostgreSQL 18 + KeyStore</h3>
-              <p>103 tables via 4 reversible Alembic migrations (`0001..0004`); PKCS8 Ed25519 keys &amp; versioned `HmacKeyRing` files reside strictly outside SQL rows.</p>
+              <p>103 tables via 4 reversible Alembic migrations (<code>0001..0004</code>); PKCS8 Ed25519 keys &amp; versioned <code>HmacKeyRing</code> files reside strictly outside SQL rows.</p>
             </article>
           </div>
         </div>
         <div class="tab-panel" id="panel-worker">
           <div class="grid-2">
             <article class="card">
-              <h3>Atomic Lease Worker (`FOR UPDATE SKIP LOCKED`)</h3>
-              <p>Single-concurrency background worker claims queued jobs via PostgreSQL row-level skip locks, preventing duplicate execution across concurrent workers (verified `12/12` disjoint claims across 4 threads), enforcing idempotency keys, and running scheduled monitoring + TX reconciliation ticks.</p>
+              <h3>Atomic Lease Worker (<code>FOR UPDATE SKIP LOCKED</code>)</h3>
+              <p>Single-concurrency background worker claims queued jobs via PostgreSQL row-level skip locks, preventing duplicate execution across concurrent workers (verified <code>12/12</code> disjoint claims across 4 threads), enforcing idempotency keys, and running scheduled monitoring + TX reconciliation ticks.</p>
             </article>
             <article class="card">
               <h3>Persisted Asset Identity Graph</h3>
@@ -150,11 +150,11 @@
           <div class="grid-2">
             <article class="card">
               <h3>Strict Separation of Evidence Domains</h3>
-              <p>Cryptographic hashes (`SHA-256`/`Keccak-256`), watermark extraction (`RS + CRC`), visual similarity heuristics (`CLIP/EffNet/RootSIFT`), blockchain anchors (`v1 ABI / Merkle`), and legal ownership claims are never collapsed into one misleading ownership percentage.</p>
+              <p>Cryptographic hashes (<code>SHA-256</code>/<code>Keccak-256</code>), watermark extraction (<code>RS + CRC</code>), visual similarity heuristics (<code>CLIP/EffNet/RootSIFT</code>), blockchain anchors (<code>v1 ABI / Merkle</code>), and legal ownership claims are never collapsed into one misleading ownership percentage.</p>
             </article>
             <article class="card">
               <h3>ABI Capability Gating</h3>
-              <p>`/api/v1/blockchain/capabilities` inspects compiled ABI artifacts vs. `.sol` source so uncompiled v2 Solidity functions are honestly disclosed and gated rather than brokenly advertised.</p>
+              <p><code>/api/v1/blockchain/capabilities</code> inspects compiled ABI artifacts vs. <code>.sol</code> source so uncompiled v2 Solidity functions are honestly disclosed and gated rather than brokenly advertised.</p>
             </article>
           </div>
         </div>
@@ -188,7 +188,7 @@
     <section id="merkle-sim" class="section">
       <div class="container">
         <h2>Interactive Canonical Merkle Proof Simulator (WebCrypto SHA-256)</h2>
-        <p class="section-sub">Runs live inside your browser using native `crypto.subtle.digest("SHA-256")` matching INTECHAIGHT's exact sorted-pair Merkle engine (`O(N)` build, `O(log2 N)` proof).</p>
+        <p class="section-sub">Runs live inside your browser using native <code>crypto.subtle.digest("SHA-256")</code> matching INTECHAIGHT's exact sorted-pair Merkle engine (<code>O(N)</code> build, <code>O(log2 N)</code> proof).</p>
         <div class="sim-card">
           <div class="sim-controls">
             <label>Select Registered Asset Leaf:
@@ -220,15 +220,15 @@
         <div class="grid-3">
           <article class="card">
             <h3>Strict RBAC &amp; API Key Bounds</h3>
-            <p>Non-`OWNER` roles cannot invite, promote, demote, or remove `OWNER`s. `X-API-Key` tokens disallow `*`, cap permissions at creator/configured `max_role`, and support CORS preflight cleanly.</p>
+            <p>Non-<code>OWNER</code> roles cannot invite, promote, demote, or remove <code>OWNER</code>s. <code>X-API-Key</code> tokens disallow <code>*</code>, cap permissions at creator/configured <code>max_role</code>, and support CORS preflight cleanly.</p>
           </article>
           <article class="card">
             <h3>Keyring, Ed25519 &amp; Manifest Lock</h3>
-            <p>Versioned `HmacKeyRing` fails closed outside development; `Ed25519` keys store PKCS8 PEMs (`0o600`) on disk; `ProtectionManifest.asset_version_id` binds verification immutably per version.</p>
+            <p>Versioned <code>HmacKeyRing</code> fails closed outside development; <code>Ed25519</code> keys store PKCS8 PEMs (<code>0o600</code>) on disk; <code>ProtectionManifest.asset_version_id</code> binds verification immutably per version.</p>
           </article>
           <article class="card">
             <h3>TOCTOU-Free SSRF &amp; Human Gate</h3>
-            <p>Webhook dispatch validates DNS IPs, pins resolved non-private IPs onto the TCP/TLS socket (`_PinnedHTTPSConnection`), disables redirects, signs envelopes, and gates takedowns behind approval.</p>
+            <p>Webhook dispatch validates DNS IPs, pins resolved non-private IPs onto the TCP/TLS socket (<code>_PinnedHTTPSConnection</code>), disables redirects, signs envelopes, and gates takedowns behind approval.</p>
           </article>
         </div>
       </div>
@@ -243,10 +243,10 @@
               <tr><th>Check / Environment</th><th>Scope Verified</th><th>Observed Result</th></tr>
             </thead>
             <tbody>
-              <tr><td>Python Regression Suite</td><td>72 tests (Auth, RBAC, Watermarking, Forensics, Similarity, Rights, Monitoring, Webhooks, Merkle)</td><td><strong>72 / 72 Passing</strong> (`0` fail, `0` skip)</td></tr>
-              <tr><td>Static Code Verification</td><td>Meta **Pyrefly**, **Ruff**, and React **TypeScript** (`tsc -b --noEmit`)</td><td><strong>`0` Pyrefly &middot; `0` Ruff &middot; `0` TS errors</strong></td></tr>
-              <tr><td>Frontend Vitest &amp; Build</td><td>React Testing Library component specs + Vite production bundle</td><td><strong>7 / 7 Vitest Passing</strong> &middot; Clean `dist/`</td></tr>
-              <tr><td>PostgreSQL 18 Live Cluster</td><td>Backup dump, `0001..0004` upgrade/downgrade, `alembic check`, 4-worker `FOR UPDATE SKIP LOCKED`</td><td><strong>0 schema drift &middot; 12 / 12 unique worker claims</strong></td></tr>
+              <tr><td>Python Regression Suite</td><td>72 tests (Auth, RBAC, Watermarking, Forensics, Similarity, Rights, Monitoring, Webhooks, Merkle)</td><td><strong>72 / 72 Passing</strong> (<code>0</code> fail, <code>0</code> skip)</td></tr>
+              <tr><td>Static Code Verification</td><td>Meta <strong>Pyrefly</strong>, <strong>Ruff</strong>, and React <strong>TypeScript</strong> (<code>tsc -b --noEmit</code>)</td><td><strong><code>0</code> Pyrefly &middot; <code>0</code> Ruff &middot; <code>0</code> TS errors</strong></td></tr>
+              <tr><td>Frontend Vitest &amp; Build</td><td>React Testing Library component specs + Vite production bundle</td><td><strong>7 / 7 Vitest Passing</strong> &middot; Clean <code>dist/</code></td></tr>
+              <tr><td>PostgreSQL 18 Live Cluster</td><td>Backup dump, <code>0001..0004</code> upgrade/downgrade, <code>alembic check</code>, 4-worker <code>FOR UPDATE SKIP LOCKED</code></td><td><strong>0 schema drift &middot; 12 / 12 unique worker claims</strong></td></tr>
               <tr><td>Headless Chrome E2E</td><td>Playwright against live Uvicorn + compiled bundle + live GitHub Pages</td><td><strong>0 unexpected console/page/HTTP errors</strong></td></tr>
             </tbody>
           </table>
