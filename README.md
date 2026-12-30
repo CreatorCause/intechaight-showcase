@@ -13,7 +13,7 @@
 <br/>
 
 <a href="https://creatorcause.github.io/intechaight-showcase/">
-  <img src="assets/screens/02_overview.png" alt="INTECHAIGHT V2 Workspace Overview" width="100%" />
+  <img src="assets/intechaight-cover.png" alt="INTECHAIGHT V2 — Architecture, Applied CV & Provenance Cover" width="100%" />
 </a>
 
 </div>
